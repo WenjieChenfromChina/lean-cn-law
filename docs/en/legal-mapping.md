@@ -7081,3 +7081,18 @@ External official text: Interim Regulation of the PRC on Land Appreciation Tax (
 | Arts. 4, 7-8: concrete `decide` examples for all four tiers, 20% comparison, and expropriation | `evalLandAppreciationTaxHundredthFen`, `evalNetAppreciationHundredthFen` | `art7_four_brackets_concrete`, `art8_twenty_percent_comparison_concrete`, `art8_expropriation_and_non_ordinary_concrete` |
 
 **Scope boundaries:** Orthogonal to existing `Taxation/LandAppreciationTail.lean`; does not model Art. 6 itemized cost aggregation or Art. 9 real-estate appraisal valuation.
+
+---
+
+## Stamp Tax Law Unilateral Securities Tax, Tax Bases, Multi-Item Rules, and Filing Deadlines (`CnLaw/Semantics/Economic/Taxation/StampTaxSchedules.lean`)
+
+External official text: Stamp Tax Law of the PRC (Presidential Order No. 89, enacted 2021-06-10, effective 2022-07-01; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 3, 5, 8-11, 16 quoted verbatim). 16 public theorems; no new `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 3, 5, 8: four tax bases, unilateral securities tax, VAT exclusion, and business-book sum | `TaxBaseCategory`, `SecuritiesPartyRole`, `contractOrDeedTaxBase`, `businessBookTaxBase`, `evalSecuritiesStampTax` | `art5_four_categories_conserved`, `art3_securities_transferee_zero_tax`, `art3_securities_transferor_taxed`, `art5_contract_excludes_stated_vat`, `art5_deed_excludes_stated_vat`, `art5_missing_amount_returns_none`, `art5_business_book_base_sum` |
+| Arts. 9-11: multi-item separate vs. highest rate, multiparty sum conservation, and incremental book tax | `ScheduleItem`, `separateItemsTax`, `combinedHighestRateTax`, `multipartyTaxSum`, `businessBookIncrementalTax` | `art11_business_book_incremental_zero_if_no_increase`, `art11_business_book_incremental_conserved`, `art9_separate_listing_le_highest_rate`, `art10_multiparty_tax_sum_conserved` |
+| Art. 16: 15-day regular filing and 5-day weekly securities withholding windows | `FilingSchedule`, `filingDeadlineDays`, `isTimelyFiling` | `art16_filing_missing_base_day_returns_none`, `art16_regular_filing_15_days_bounds`, `art16_securities_weekly_5_days_bounds` |
+| Arts. 3, 5, 8-11, 16: concrete `decide` examples for taxation and filing windows | `contractOrDeedTaxBase`, `evalSecuritiesStampTax`, `separateItemsTax`, `isTimelyFiling` | `art3_art5_art9_art11_tax_concrete`, `art16_filing_deadlines_concrete` |
+
+**Scope boundaries:** Specific schedule rates are parameterized externally in `1/100000` units; instrument classification, Arts. 6-7 unpriced valuation, Art. 12 exemptions, and holiday extensions are not modeled.
