@@ -5242,6 +5242,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ArbitrationAgreement.statutory_paths
 #print axioms CnLaw.Semantics.ArbitrationAgreement.supplement_both
 #print axioms CnLaw.Semantics.ArbitrationAgreement.supplemented_dispute
+-- CnLaw.Semantics.Procedural.Arbitration.AwardSetAside
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art71_art72_concrete
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art71_each_ground_triggers_set_aside
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art71_ground_number_injective
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art71_ground_partition_conserved
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art71_has_ground_iff_count_pos
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art71_no_ground_rejects
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art71_public_interest_triggers_set_aside
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art71_six_grounds_conserved
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art72_deadline_and_after
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art72_missing_dates_returns_none
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art72_next_day_timely
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art72_shortened_from_legacy_six_months
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art72_start_day_excluded
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art73_adjudication_deadline_rules
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art73_art74_art77_concrete
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art74_rearbitration_state_transitions
+#print axioms CnLaw.Semantics.ArbitrationAwardSetAside.art77_enforcement_state_transitions
 -- CnLaw.Semantics.Procedural.CivilProcedure.AdvanceExecution
 #print axioms CnLaw.Semantics.CivilAdvanceExecution.ceiling_iff
 #print axioms CnLaw.Semantics.CivilAdvanceExecution.ceiling_is_greatest

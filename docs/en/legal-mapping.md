@@ -7193,3 +7193,18 @@ External official source: Civil Procedure Law of the PRC (2023 Amendment) (Presi
 | Arts. 212, 213, 215, 216: concrete `decide` examples | `evalRetrialApplication`, `evalRetrialReviewPeriod` | `art216_art213_art212_window_concrete`, `art215_review_period_concrete` |
 
 **Scope boundaries:** Does not model substantive proof of Art. 211 grounds, Art. 214 copy service/response deadlines, or court-level jurisdiction selection.
+
+---
+
+## Arbitration Law (2025 Revision) Award Set-Aside (`CnLaw/Semantics/Procedural/Arbitration/AwardSetAside.lean`)
+
+External official source: Arbitration Law of the PRC (2025 Revision) (Presidential Order No. 54, effective 2026-03-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. Major statutory revision: Arts. 71-74, 77 with 3-month application window (Art. 72). Positive verification (17 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 71: six statutory set-aside grounds conservation, collegiate panel review, and public interest | `SetAsideGround`, `VerifiedGroundProfile`, `evalSetAsideMerits` | `art71_six_grounds_conserved`, `art71_ground_number_injective`, `art71_ground_partition_conserved`, `art71_has_ground_iff_count_pos`, `art71_each_ground_triggers_set_aside`, `art71_public_interest_triggers_set_aside`, `art71_no_ground_rejects` |
+| Art. 72: 3-month application window (90-day approximation), legacy 6-month contrast, and `Option Nat` preservation | `SetAsideWindowInput`, `evalSetAsideWindow` | `art72_missing_dates_returns_none`, `art72_start_day_excluded`, `art72_next_day_timely`, `art72_deadline_and_after`, `art72_shortened_from_legacy_six_months` |
+| Arts. 73, 74, 77: 2-month adjudication deadline, re-arbitration transitions, and enforcement linkage | `evalAdjudicationPeriod`, `evalReArbitrationAction`, `evalEnforcementLinkage` | `art73_adjudication_deadline_rules`, `art74_rearbitration_state_transitions`, `art77_enforcement_state_transitions` |
+| Arts. 71-74, 77: concrete `decide` examples | `evalSetAsideWindow`, `evalSetAsideMerits`, `evalAdjudicationPeriod` | `art71_art72_concrete`, `art73_art74_art77_concrete` |
+
+**Scope boundaries:** Does not model factual proof of Art. 71 grounds, Art. 76 non-enforcement, or Art. 83 foreign-related award set-aside.
