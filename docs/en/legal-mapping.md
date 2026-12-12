@@ -7066,3 +7066,18 @@ External official text: Interim Regulation of the PRC on Property Tax (2011 Revi
 | Arts. 3-5: concrete `decide` examples for ad-valorem, rental, out-of-range, and exemptions | `evalPropertyTaxHundredThousandthFen` | `art3_art4_ad_valorem_and_rental_concrete`, `art5_exemption_and_comparison_concrete` |
 
 **Scope boundaries:** Provincial deduction ratios within 10%-30% are parameterized externally; local deduction schedules, tax-authority assessment when original value is absent, MOF ad-hoc exemptions, and Art. 6 hardship reductions are not modeled.
+
+---
+
+## Land Appreciation Tax Regulation (2011 Revision) Four-Tier Super-Rate and 20% Exemption (`CnLaw/Semantics/Economic/Taxation/LandAppreciationSuperRate.lean`)
+
+External official text: Interim Regulation of the PRC on Land Appreciation Tax (2011 Revision; State Council Decree No. 138, amended by State Council Decree No. 588, effective 2011-01-08; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 4, 7-8 quoted verbatim). Orthogonal to `Taxation/LandAppreciationTail.lean`; 16 public theorems; no new `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 4: appreciation calculation and revenue partition conservation | `appreciationFen` | `art4_appreciation_zero_when_no_gain`, `art4_revenue_partition_conserved` |
+| Art. 7: piecewise vs. quick-deduction equivalence, 60% bound, and taxable net-gain monotonicity | `bracket1DoubleFen`..`bracket4DoubleFen`, `segmentedTaxTwoHundredthFen`, `quickDeductionTaxHundredthFen`, `netAppreciationHundredthFen` | `art7_four_brackets_partition_conserved`, `art7_segmented_eq_quick_deduction`, `art7_segmented_always_even`, `art7_tax_le_sixty_percent_gain`, `art7_tax_monotone_in_gain`, `art7_net_appreciation_monotone_when_taxable` |
+| Art. 8: ordinary-residence 20% exemption, full taxation above 20%, and state expropriation exemption | `TransferCategory`, `LandAppreciationInput`, `evalLandAppreciationTaxHundredthFen`, `evalNetAppreciationHundredthFen` | `art7_missing_or_zero_deduction_returns_none`, `art8_ordinary_residential_exempt_le_20pct`, `art8_state_expropriation_exempt`, `art8_ordinary_residential_above_20pct_full_tax`, `art8_ordinary_residential_nonmonotone_exists` |
+| Arts. 4, 7-8: concrete `decide` examples for all four tiers, 20% comparison, and expropriation | `evalLandAppreciationTaxHundredthFen`, `evalNetAppreciationHundredthFen` | `art7_four_brackets_concrete`, `art8_twenty_percent_comparison_concrete`, `art8_expropriation_and_non_ordinary_concrete` |
+
+**Scope boundaries:** Orthogonal to existing `Taxation/LandAppreciationTail.lean`; does not model Art. 6 itemized cost aggregation or Art. 9 real-estate appraisal valuation.
