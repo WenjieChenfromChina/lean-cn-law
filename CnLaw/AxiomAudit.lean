@@ -4812,6 +4812,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ProductionMachineDepreciation.residual_and_rejection_examples
 #print axioms CnLaw.Semantics.ProductionMachineDepreciation.start_stop_and_cap
 #print axioms CnLaw.Semantics.ProductionMachineDepreciation.totals_split
+-- CnLaw.Semantics.Economic.Taxation.PropertyTaxRates
+#print axioms CnLaw.Semantics.PropertyTaxRates.art3_art4_ad_valorem_and_rental_concrete
+#print axioms CnLaw.Semantics.PropertyTaxRates.art3_art4_taxable_nonneg_monotone
+#print axioms CnLaw.Semantics.PropertyTaxRates.art3_invalid_deduction_pct_returns_none
+#print axioms CnLaw.Semantics.PropertyTaxRates.art3_missing_original_returns_none
+#print axioms CnLaw.Semantics.PropertyTaxRates.art3_missing_rent_returns_none
+#print axioms CnLaw.Semantics.PropertyTaxRates.art3_residual_monotone_in_deduction
+#print axioms CnLaw.Semantics.PropertyTaxRates.art3_residual_plus_deducted_conserved
+#print axioms CnLaw.Semantics.PropertyTaxRates.art3_valid_deduction_pct_bounds
+#print axioms CnLaw.Semantics.PropertyTaxRates.art4_exact_conversion_for_yuan_original
+#print axioms CnLaw.Semantics.PropertyTaxRates.art4_from_original_ten_percent_upper_bound
+#print axioms CnLaw.Semantics.PropertyTaxRates.art4_from_original_thirty_percent_lower_bound
+#print axioms CnLaw.Semantics.PropertyTaxRates.art4_rent_rate_is_ten_times_residual_rate
+#print axioms CnLaw.Semantics.PropertyTaxRates.art5_exempt_category_number_injective
+#print axioms CnLaw.Semantics.PropertyTaxRates.art5_exempt_property_zero_tax
+#print axioms CnLaw.Semantics.PropertyTaxRates.art5_exemption_and_comparison_concrete
+#print axioms CnLaw.Semantics.PropertyTaxRates.art5_five_exempt_categories_conserved
 -- CnLaw.Semantics.Economic.Taxation.PublicBenefitDonation
 #print axioms CnLaw.Semantics.PublicBenefitDonation.adjustments_not_netted
 #print axioms CnLaw.Semantics.PublicBenefitDonation.conservation

@@ -7079,3 +7079,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 3、4、5、9 条：大城市 105 分/104 分与新征耕地/非耕地起缴具体算例 | `evalAnnualLandUseTaxFen`, `evalNewLandCommencement` | `art4_art5_underdeveloped_concrete`, `art9_new_expropriation_concrete` |
 
 **建模边界：**本模块不建模地方具体土地等级划分，亦不建模第 5 条第 3 款后段经济发达地区报财政部批准提高税额、第 6 条法定免税用地、第 7 条困难减免及第 8 条分期缴纳期限。与既有 `LandAppreciationTail.lean` 条文不重叠、分工互补。
+
+---
+
+## 《房产税暂行条例（2011 修订）》税率、计税依据与免税房产（`CnLaw/Semantics/Economic/Taxation/PropertyTaxRates.lean`）
+
+外部官本依据：《中华人民共和国房产税暂行条例（2011 修订）》（国发〔1986〕90 号发布，国务院令第 588 号修订，2011-01-08 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，第 3–5 条逐字引用）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 5 条：五类法定免税房产编号互斥与免税归零 | `ExemptCategory`, `exemptCategoryNumber`, `allExemptCategories`, `evalPropertyTaxHundredThousandthFen` | `art5_five_exempt_categories_conserved`, `art5_exempt_category_number_injective`, `art5_exempt_property_zero_tax` |
+| 第 3 条：10%–30% 减除幅度范围、余值守恒、单调性及缺失/越界返回 `none` | `isValidDeductionPct`, `residualHundredthFen`, `deductedHundredthFen`, `TaxBasis` | `art3_valid_deduction_pct_bounds`, `art3_residual_plus_deducted_conserved`, `art3_residual_monotone_in_deduction`, `art3_missing_original_returns_none`, `art3_invalid_deduction_pct_returns_none`, `art3_missing_rent_returns_none` |
+| 第 4 条：从价 1.2% 与从租 12% 精确计算、10 倍关系、0.84%–1.08% 上下界与单调性 | `taxFromResidualTenThousandthFen`, `taxFromRentTenThousandthFen`, `taxFromOriginalHundredThousandthFen` | `art4_rent_rate_is_ten_times_residual_rate`, `art4_from_original_ten_percent_upper_bound`, `art4_from_original_thirty_percent_lower_bound`, `art4_exact_conversion_for_yuan_original`, `art3_art4_taxable_nonneg_monotone` |
+| 第 3–5 条：从价、从租、越界与免税具体算例 | `evalPropertyTaxHundredThousandthFen` | `art3_art4_ad_valorem_and_rental_concrete`, `art5_exemption_and_comparison_concrete` |
+
+**建模边界：**减除比例在 10%–30% 区间作为省级外置参数，不建模地方具体减除幅度、无原值时税务机关参考同类房产核定、财政部个案免税批准及第 6 条困难减免审批。
