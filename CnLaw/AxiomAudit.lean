@@ -4851,6 +4851,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.TaxRecovery.one_fen_boundary
 #print axioms CnLaw.Semantics.TaxRecovery.ordinary_iff
 #print axioms CnLaw.Semantics.TaxRecovery.outside_iff
+-- CnLaw.Semantics.Economic.Taxation.UrbanMaintenanceTaxRates
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art2_art5_concrete_rates_and_exemption
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art2_excess_refund_zeroes_base
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art2_missing_main_tax_returns_none
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art2_tax_base_conservation
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art3_import_and_crossborder_exempt
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art4_art5_tier_ratio_cross_multiply
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art4_rate_tier_monotonicity
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art4_three_rate_tiers
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art5_division_remainder_conservation
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art5_exact_cross_multiply_whole_yuan
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art5_tax_payable_monotonic_in_base
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art5_tax_payable_monotonic_in_tier
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.external_surcharge_additive_exact
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.external_surcharge_concrete
+#print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.external_surcharge_none_equals_umct
 -- CnLaw.Semantics.Economic.Taxation.VatAdditionalCredit
 #print axioms CnLaw.Semantics.VatAdditionalCredit.accepted_conserves
 #print axioms CnLaw.Semantics.VatAdditionalCredit.requires_review_iff

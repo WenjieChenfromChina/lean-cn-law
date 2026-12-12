@@ -468,6 +468,7 @@ import CnLaw.Semantics.Economic.Taxation.PublicBenefitDonation
 import CnLaw.Semantics.Economic.Taxation.RetirementAnnuity
 import CnLaw.Semantics.Economic.Taxation.SmallLowProfitCIT
 import CnLaw.Semantics.Economic.Taxation.TaxRecovery
+import CnLaw.Semantics.Economic.Taxation.UrbanMaintenanceTaxRates
 import CnLaw.Semantics.Economic.Taxation.VatAdditionalCredit
 import CnLaw.Semantics.Economic.Taxation.VatCreditCarryforward
 import CnLaw.Semantics.Economic.Taxation.VatCreditTransition

@@ -7048,3 +7048,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 4、5、19 条：50 万元差 1 分具体算例与 7 个工作日偿付具体算例 | `computeStatutoryRepayment`, `evalRepaymentTimeliness` | `art4_art5_cap_boundary_concrete`, `art19_seven_workdays_concrete` |
 
 **建模边界：**本模块不建模保费费率与风险处置方案选择，亦不建模外币汇率折算、第 5 条第 4 款社保基金与住房公积金另行偿付办法及投保机构清算实际清偿率。与既有 `Bankruptcy/Deposit.lean` 及 `Insurance/Subrogation.lean` 条文不重叠、分工互补。
+
+---
+
+## 《城市维护建设税法》计税依据、进口不征收与三档税率（`CnLaw/Semantics/Economic/Taxation/UrbanMaintenanceTaxRates.lean`）
+
+外部官本依据：《中华人民共和国城市维护建设税法（2020）》（中华人民共和国主席令第 51 号，2021-09-01 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`；第二条至第五条逐字引用）。教育费附加（3%）与地方教育附加（2%）未纳入本次逐字官本，明示排除于法定主模型之外，仅提供外置附征参数接口。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 4 条：市区 7%、县城或镇 5%、其他地区 1% 三档税率总数与严格递增性 | `TaxpayerLocationTier`, `statutoryRatePct`, `allLocationTiers` | `art4_three_rate_tiers`, `art4_rate_tier_monotonicity` |
+| 第 2 条：实际缴纳两税扣除留抵退税守恒、退税超额归零与主税 `Option Nat` 缺失保留 | `domesticTaxBaseFen`, `UmctInput`, `evalUmct` | `art2_missing_main_tax_returns_none`, `art2_tax_base_conservation`, `art2_excess_refund_zeroes_base` |
+| 第 3 条：进口货物及境外向境内销售劳务、服务、无形资产不征收城市维护建设税 | `TaxSourceKind`, `isSubjectToUmct`, `evalUmct` | `art3_import_and_crossborder_exempt` |
+| 第 5 条：应纳税额精确整数除法守恒、整元交叉相乘、档次与计税依据单调性及档次比例关系 | `computeTaxFen`, `computeTaxRemainderFen` | `art5_division_remainder_conservation`, `art5_exact_cross_multiply_whole_yuan`, `art5_tax_payable_monotonic_in_tier`, `art5_tax_payable_monotonic_in_base`, `art4_art5_tier_ratio_cross_multiply` |
+| 外置附征接口与第 2–5 条具体算例 | `evalUmctWithExternalSurcharge`, `evalUmct` | `external_surcharge_none_equals_umct`, `external_surcharge_additive_exact`, `art2_art5_concrete_rates_and_exemption`, `external_surcharge_concrete` |
+
+**建模边界：**本模块不建模增值税与消费税主税计算，亦不建模第 4 条第 2 款省级纳税人所在地具体认定、第 6 条国务院专项减免以及未纳入本次逐字官本的教育费附加与地方教育附加法定规则。与既有 `VatGeneralMainline.lean`、`VatCreditCarryforward.lean` 及 `TaxRecovery.lean` 条文不重叠、分工互补。

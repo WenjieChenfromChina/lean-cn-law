@@ -7020,3 +7020,19 @@ External official source: Deposit Insurance Regulation (2015) (State Council Dec
 | Arts. 4, 5, 19: concrete `decide` examples at 500,000.00 vs. 500,000.01 yuan and workday 17 vs. 18 | `computeStatutoryRepayment`, `evalRepaymentTimeliness` | `art4_art5_cap_boundary_concrete`, `art19_seven_workdays_concrete` |
 
 **Scope boundaries:** Not modeled: premium rate schedules, risk disposal option selection, foreign-exchange conversion rules, Art. 5(4) separate rules for social insurance and housing provident funds, or actual liquidation recovery ratios. Non-overlapping and complementary to `Bankruptcy/Deposit.lean` and `Insurance/Subrogation.lean`.
+
+---
+
+## Urban Maintenance and Construction Tax Law Rates and Exemptions (`CnLaw/Semantics/Economic/Taxation/UrbanMaintenanceTaxRates.lean`)
+
+External official source: Urban Maintenance and Construction Tax Law of the PRC (2020) (Presidential Order No. 51, effective 2021-09-01, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 2-5 quoted verbatim). Education surcharge (3%) and local education surcharge (2%) are not part of this verbatim official text and are exposed only via an optional external parameter. Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 4: three statutory location tiers (7%, 5%, 1%) and strict ordering | `TaxpayerLocationTier`, `statutoryRatePct`, `allLocationTiers` | `art4_three_rate_tiers`, `art4_rate_tier_monotonicity` |
+| Art. 2: actual VAT+CT minus excess input VAT refund conservation, zeroing, and `Option Nat` missing tax handling | `domesticTaxBaseFen`, `UmctInput`, `evalUmct` | `art2_missing_main_tax_returns_none`, `art2_tax_base_conservation`, `art2_excess_refund_zeroes_base` |
+| Art. 3: non-levy on imported goods and overseas-to-domestic supplies | `TaxSourceKind`, `isSubjectToUmct`, `evalUmct` | `art3_import_and_crossborder_exempt` |
+| Art. 5: exact division-remainder conservation, whole-yuan cross-multiplication, monotonicity, and inter-tier exact ratios | `computeTaxFen`, `computeTaxRemainderFen` | `art5_division_remainder_conservation`, `art5_exact_cross_multiply_whole_yuan`, `art5_tax_payable_monotonic_in_tier`, `art5_tax_payable_monotonic_in_base`, `art4_art5_tier_ratio_cross_multiply` |
+| External surcharge parameter interface and Arts. 2-5 concrete `decide` examples | `evalUmctWithExternalSurcharge`, `evalUmct` | `external_surcharge_none_equals_umct`, `external_surcharge_additive_exact`, `art2_art5_concrete_rates_and_exemption`, `external_surcharge_concrete` |
+
+**Scope boundaries:** Not modeled: underlying VAT and consumption tax calculation, Art. 4(2) provincial location rules, Art. 6 State Council exemptions, or statutory rules for education surcharge and local education surcharge omitted from this verbatim official text. Non-overlapping and complementary to `VatGeneralMainline.lean`, `VatCreditCarryforward.lean`, and `TaxRecovery.lean`.
