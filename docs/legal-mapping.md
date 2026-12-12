@@ -7094,3 +7094,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 3–5 条：从价、从租、越界与免税具体算例 | `evalPropertyTaxHundredThousandthFen` | `art3_art4_ad_valorem_and_rental_concrete`, `art5_exemption_and_comparison_concrete` |
 
 **建模边界：**减除比例在 10%–30% 区间作为省级外置参数，不建模地方具体减除幅度、无原值时税务机关参考同类房产核定、财政部个案免税批准及第 6 条困难减免审批。
+
+---
+
+## 《土地增值税暂行条例（2011 修订）》四级超率累进税率与普通标准住宅免征（`CnLaw/Semantics/Economic/Taxation/LandAppreciationSuperRate.lean`）
+
+外部官本依据：《中华人民共和国土地增值税暂行条例（2011 修订）》（国务院令第 138 号发布，国务院令第 588 号修订，2011-01-08 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，第 4、7、8 条逐字引用）。与既有 `Taxation/LandAppreciationTail.lean` 正交互补；共 16 条公开定理，不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 4 条：增值额计算与扣除/增值额收入守恒 | `appreciationFen` | `art4_appreciation_zero_when_no_gain`, `art4_revenue_partition_conserved` |
+| 第 7 条：四级超率累进逐级分段累加与速算扣除等价性、上界及税后净增值单调不减 | `bracket1DoubleFen`..`bracket4DoubleFen`, `segmentedTaxTwoHundredthFen`, `quickDeductionTaxHundredthFen`, `netAppreciationHundredthFen` | `art7_four_brackets_partition_conserved`, `art7_segmented_eq_quick_deduction`, `art7_segmented_always_even`, `art7_tax_le_sixty_percent_gain`, `art7_tax_monotone_in_gain`, `art7_net_appreciation_monotone_when_taxable` |
+| 第 8 条：普通标准住宅 20% 免征、越过 20% 全额计税反向下降及国家建设征收免征 | `TransferCategory`, `LandAppreciationInput`, `evalLandAppreciationTaxHundredthFen`, `evalNetAppreciationHundredthFen` | `art7_missing_or_zero_deduction_returns_none`, `art8_ordinary_residential_exempt_le_20pct`, `art8_state_expropriation_exempt`, `art8_ordinary_residential_above_20pct_full_tax`, `art8_ordinary_residential_nonmonotone_exists` |
+| 第 4、7、8 条：四级分段、20% 对比与征收免征具体算例 | `evalLandAppreciationTaxHundredthFen`, `evalNetAppreciationHundredthFen` | `art7_four_brackets_concrete`, `art8_twenty_percent_comparison_concrete`, `art8_expropriation_and_non_ordinary_concrete` |
+
+**建模边界：**与既有 `Taxation/LandAppreciationTail.lean`（清算后普通住宅尾盘按季土增税）正交；不建模第 6 条扣除项目明细归集与第 9 条房地产评估价格核定。
