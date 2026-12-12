@@ -7160,3 +7160,19 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 全套政策具体算例（`decide`） | `totalPreTaxDeductionFen`, `otherExpenseEligibleNinthFen`, `domesticEntrustmentEligibleHundredthFen`, `overseasEntrustmentEligibleThreeHundredthFen`, `evalExtraSuperDeductionFen` | `rd_super_deduction_concrete_2023_and_other_cap`, `rd_entrustment_domestic_and_overseas_concrete` |
 
 **建模边界：**不建模负面清单行业主营业务收入 50% 判定细则、集成电路/工业母机等 120%/220% 专项政策、关联交易定价调整及技术合同登记程序。
+
+---
+
+## 《契税法（2020）》幅度税率、计税依据、法定免税与登记前退税（`CnLaw/Semantics/Economic/Taxation/DeedTaxRateBand.lean`）
+
+外部官本依据：《中华人民共和国契税法（2020）》（中华人民共和国主席令第 52 号，2020-08-11 发布，2021-09-01 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，第 3–6、12 条逐字引用）。共 16 条公开定理，不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 6 条：六项法定免征契税情形编号互斥与免税归零 | `DeedExemptionCategory`, `exemptionNumber`, `allExemptions`, `evalDeedTaxTenThousandthFen` | `art6_six_exempt_categories_conserved`, `art6_exempt_category_number_injective`, `art6_statutory_exempt_zero_tax` |
+| 第 3、5 条：3%–5% 幅度税率检验、越界返回 `none`、上下界与双单调性 | `isValidRateBps`, `computeDeedTaxTenThousandthFen` | `art3_valid_rate_band_iff`, `art3_invalid_rate_returns_none`, `art5_tax_within_three_to_five_percent_band`, `art5_tax_monotone_in_base_and_rate` |
+| 第 4 条：成交价格、互换差额对称/等值归零及未核定价格返回 `none` | `DeedBasisInput`, `exchangePriceDiff`, `deedTaxBaseFen` | `art4_sale_base_conserved`, `art4_exchange_diff_symmetric`, `art4_exchange_equal_price_zero_base`, `art4_missing_assessed_price_returns_none` |
+| 第 12 条：登记前四类合同失效全额退税与登记后/有效/缺失分支 | `ContractInvalidationGround`, `RefundClaimInput`, `evalPreRegistrationRefundFen` | `art12_four_invalidation_grounds_conserved`, `art12_refund_before_registration_full`, `art12_no_refund_after_registration_or_valid_contract` |
+| 第 3–6、12 条：计税与登记前退税具体算例 | `evalDeedTaxTenThousandthFen`, `evalPreRegistrationRefundFen` | `art3_art4_art5_art6_tax_concrete`, `art12_refund_concrete` |
+
+**建模边界：**适用税率在 3%–5% 区间内作为省级外置参数，不建模地方差别税率、价格明显偏低核定与减免审批。

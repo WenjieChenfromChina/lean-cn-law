@@ -4646,6 +4646,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ComprehensiveIncomeReconciliation.reconciliation_supplement_refund_exclusive
 #print axioms CnLaw.Semantics.ComprehensiveIncomeReconciliation.reconciliation_tax_balance_conserved
 #print axioms CnLaw.Semantics.ComprehensiveIncomeReconciliation.reconciliation_underpaid_yields_supplement
+-- CnLaw.Semantics.Economic.Taxation.DeedTaxRateBand
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art12_four_invalidation_grounds_conserved
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art12_no_refund_after_registration_or_valid_contract
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art12_refund_before_registration_full
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art12_refund_concrete
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art3_art4_art5_art6_tax_concrete
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art3_invalid_rate_returns_none
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art3_valid_rate_band_iff
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art4_exchange_diff_symmetric
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art4_exchange_equal_price_zero_base
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art4_missing_assessed_price_returns_none
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art4_sale_base_conserved
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art5_tax_monotone_in_base_and_rate
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art5_tax_within_three_to_five_percent_band
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art6_exempt_category_number_injective
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art6_six_exempt_categories_conserved
+#print axioms CnLaw.Semantics.DeedTaxRateBand.art6_statutory_exempt_zero_tax
 -- CnLaw.Semantics.Economic.Taxation.DomesticAnnualFinalTax
 #print axioms CnLaw.Semantics.DomesticAnnualFinalTax.exact_result
 #print axioms CnLaw.Semantics.DomesticAnnualFinalTax.signed_balance_identity

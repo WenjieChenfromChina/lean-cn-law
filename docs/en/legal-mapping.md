@@ -7132,3 +7132,19 @@ External official texts: MOF/STA Announcement No. 7 of 2023 (issued 2023-03-26, 
 | Concrete `decide` examples across all rules | `totalPreTaxDeductionFen`, `otherExpenseEligibleNinthFen`, `domesticEntrustmentEligibleHundredthFen`, `overseasEntrustmentEligibleThreeHundredthFen`, `evalExtraSuperDeductionFen` | `rd_super_deduction_concrete_2023_and_other_cap`, `rd_entrustment_domestic_and_overseas_concrete` |
 
 **Scope boundaries:** Does not model the 50% primary-revenue industry test, 120%/220% special semiconductor/machine-tool policies, transfer-pricing adjustments, or technology-contract registration procedures.
+
+---
+
+## Deed Tax Law (2020) Rate Band, Tax Bases, Exemptions, and Pre-Registration Refund (`CnLaw/Semantics/Economic/Taxation/DeedTaxRateBand.lean`)
+
+External official text: Deed Tax Law of the PRC (2020; Presidential Order No. 52, enacted 2020-08-11, effective 2021-09-01; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 3-6, 12 quoted verbatim). 16 public theorems; no new `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 6: six statutory exemptions, injectivity, and zero tax | `DeedExemptionCategory`, `exemptionNumber`, `allExemptions`, `evalDeedTaxTenThousandthFen` | `art6_six_exempt_categories_conserved`, `art6_exempt_category_number_injective`, `art6_statutory_exempt_zero_tax` |
+| Arts. 3 & 5: 3%-5% rate band, out-of-band `none`, bounds, and monotonicity | `isValidRateBps`, `computeDeedTaxTenThousandthFen` | `art3_valid_rate_band_iff`, `art3_invalid_rate_returns_none`, `art5_tax_within_three_to_five_percent_band`, `art5_tax_monotone_in_base_and_rate` |
+| Art. 4: sale sum, symmetric exchange diff, equal exchange zero, and unassessed gift `none` | `DeedBasisInput`, `exchangePriceDiff`, `deedTaxBaseFen` | `art4_sale_base_conserved`, `art4_exchange_diff_symmetric`, `art4_exchange_equal_price_zero_base`, `art4_missing_assessed_price_returns_none` |
+| Art. 12: four invalidation grounds and pre-registration refund rules | `ContractInvalidationGround`, `RefundClaimInput`, `evalPreRegistrationRefundFen` | `art12_four_invalidation_grounds_conserved`, `art12_refund_before_registration_full`, `art12_no_refund_after_registration_or_valid_contract` |
+| Arts. 3-6, 12: concrete `decide` examples for taxation and refund | `evalDeedTaxTenThousandthFen`, `evalPreRegistrationRefundFen` | `art3_art4_art5_art6_tax_concrete`, `art12_refund_concrete` |
+
+**Scope boundaries:** Provincial rates within 3%-5% are parameterized externally; local differential rates, low-price re-assessments, and exemption/reduction approvals are not modeled.
