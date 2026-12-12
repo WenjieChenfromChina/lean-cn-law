@@ -7036,3 +7036,18 @@ External official source: Urban Maintenance and Construction Tax Law of the PRC 
 | External surcharge parameter interface and Arts. 2-5 concrete `decide` examples | `evalUmctWithExternalSurcharge`, `evalUmct` | `external_surcharge_none_equals_umct`, `external_surcharge_additive_exact`, `art2_art5_concrete_rates_and_exemption`, `external_surcharge_concrete` |
 
 **Scope boundaries:** Not modeled: underlying VAT and consumption tax calculation, Art. 4(2) provincial location rules, Art. 6 State Council exemptions, or statutory rules for education surcharge and local education surcharge omitted from this verbatim official text. Non-overlapping and complementary to `VatGeneralMainline.lean`, `VatCreditCarryforward.lean`, and `TaxRecovery.lean`.
+
+---
+
+## Urban Land Use Tax Regulation Rate Brackets and Start Timing (`CnLaw/Semantics/Economic/Taxation/UrbanLandUseTaxBrackets.lean`)
+
+External official source: Interim Regulation on Urban Land Use Tax of the PRC (State Council Decree No. 709, effective 2019-03-02, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 3, 4, 5(3), 9 quoted verbatim). Positive rule verification (15 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 3-4: four annual rate brackets (fen), 20x max/min invariant, strict monotonicity, and annual tax bounds | `CityBracket`, `minAnnualRateFen`, `maxAnnualRateFen`, `evalAnnualLandUseTaxFen` | `art4_four_brackets_exact_fen`, `art4_max_is_twenty_times_min`, `art4_bracket_strict_monotonicity`, `art3_missing_area_returns_none`, `art3_art4_annual_tax_bounded` |
+| Art. 5(3): exact cross-multiplication equivalence for 30% reduction cap in underdeveloped areas and rejection of excess reductions | `underdevelopedFloorRateFen`, `reductionWithin30Pct`, `isValidApplicableRate` | `art5_underdeveloped_floor_exact_fen`, `art5_reduction_bound_iff_floor`, `art5_unapproved_cannot_go_below_min`, `art5_exceeding_30pct_reduction_rejected` |
+| Art. 9: newly expropriated arable (12 months) vs. non-arable (+1 month) start timing and `Option Nat` missing months | `ExpropriatedLandKind`, `startDelayMonths`, `evalNewLandCommencement` | `art9_missing_month_returns_none`, `art9_arable_land_start_month`, `art9_non_arable_land_start_month`, `art9_arable_vs_non_arable_gap` |
+| Arts. 3, 4, 5, 9: concrete `decide` examples at 105 vs. 104 fen and months 21/22 vs. 10/11 | `evalAnnualLandUseTaxFen`, `evalNewLandCommencement` | `art4_art5_underdeveloped_concrete`, `art9_new_expropriation_concrete` |
+
+**Scope boundaries:** Not modeled: local land grade classifications, Art. 5(3) Ministry of Finance approvals for higher rates in developed regions, Art. 6 statutory exemptions, Art. 7 hardship reductions, or Art. 8 provincial installment schedules. Non-overlapping and complementary to `LandAppreciationTail.lean`.
