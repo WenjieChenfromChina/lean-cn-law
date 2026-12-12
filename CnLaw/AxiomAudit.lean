@@ -1112,6 +1112,25 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BankruptcyVoidActs.art34_recovery_amount_exact
 #print axioms CnLaw.Semantics.BankruptcyVoidActs.art34_unspecified_property_preserves_none
 #print axioms CnLaw.Semantics.BankruptcyVoidActs.art34_void_act_triggers_recovery
+-- CnLaw.Semantics.CivilCommercial.Bills.BillLimitationPeriods
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art17_after_expiry_extinguished
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art17_expiry_day_timely
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art17_five_categories_concrete
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art17_five_categories_months_and_days
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art17_limitation_hierarchy
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art17_missing_exercise_returns_none
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art17_missing_start_returns_none
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art17_next_day_timely
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art17_period_partition
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art17_start_day_excluded
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art18_active_bill_right_no_restitution
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art18_defective_record_triggers_restitution
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art18_expired_right_triggers_restitution
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art18_fully_paid_no_restitution
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art18_missing_face_returns_none
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art18_non_drawer_acceptor_no_restitution
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art18_payment_conservation
+#print axioms CnLaw.Semantics.BillLimitationPeriods.art18_restitution_concrete
 -- CnLaw.Semantics.CivilCommercial.CivilCode
 #print axioms CnLaw.CivilCode.complete_numbering
 -- CnLaw.Semantics.CivilCommercial.CivilCodeSupplement
