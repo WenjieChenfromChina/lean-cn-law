@@ -6990,3 +6990,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 23–24 条：明知缺陷二倍惩罚性赔偿上限、跨地多医院择高标准与具体算例 | `PunitiveClaim`, `supportedPunitiveFen`, `selectCrossRegionStandard` | `art23_punitive_cap_and_total_bound`, `art23_missing_element_no_punitive`, `art23_missing_amount_returns_none`, `art24_single_external_hospital_standard`, `art24_two_external_hospitals_higher_standard`, `art24_no_liable_hospital_returns_none`, `art12_17_23_concrete`, `art21_22_24_concrete` |
 
 **正交与建模边界：**与第四批 `MedicalThreeImmunities.lean`（《民法典》第 1224 条免责）正交；不建模诊疗过错事实鉴定、第 13–15 条鉴定人出庭质证程序及具体损害额评估。
+
+---
+
+## 《食品安全法》价款十倍或损失三倍惩罚性赔偿（`CnLaw/Semantics/CivilCommercial/ConsumerProtection/FoodSafetyTenfold.lean`）
+
+外部官本依据：《中华人民共和国食品安全法（2025修正）》（全国人大常委会2025年9月12日公布，2025年12月1日起施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`），第 148 条第 1–2 款逐字引用。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 148 条第 2 款：生产者无过错责任、经营者明知要件与无害标签瑕疵但书 | `DefendantRole`, `punitiveTriggered` | `art148_producer_strict_liability`, `art148_seller_without_knowledge_no_punitive`, `art148_harmless_label_defect_excluded`, `art148_compliant_food_no_liability`, `art148_harmless_label_keeps_actual_loss` |
+| 第 148 条第 2 款：价款十倍/损失三倍、千元保底守恒与择优比较 | `minPunitiveFloorFen`, `rawPunitiveFen`, `floorSupplementFen`, `increasedCompensationFen`, `optimalIncreasedFen` | `art148_floor_at_least_1000_yuan`, `art148_floor_supplement_conserved`, `art148_tenfold_at_least_100_yuan_no_floor_topup`, `art148_tenfold_below_100_yuan_hits_floor`, `art148_threefold_above_floor_no_topup`, `art148_threefold_below_floor_hits_floor`, `art148_optimal_dominates_all_three` |
+| 第 148 条第 1–2 款：与实际损失并行守恒、`Option Nat` 非归零及具体算例 | `totalCompensationFen` | `art148_parallel_compensation_conserved`, `art148_missing_base_returns_none`, `art148_tenfold_floor_concrete`, `art148_threefold_and_parallel_concrete` |
+
+**正交与建模边界：**与既有 `ConsumerProtection/Fraud.lean`（《消费者权益保护法》第 55 条退一赔三）正交；不建模标签说明书是否影响食品安全的事实认定与生活消费需要裁量。
