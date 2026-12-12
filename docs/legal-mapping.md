@@ -7004,3 +7004,17 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 148 条第 1–2 款：与实际损失并行守恒、`Option Nat` 非归零及具体算例 | `totalCompensationFen` | `art148_parallel_compensation_conserved`, `art148_missing_base_returns_none`, `art148_tenfold_floor_concrete`, `art148_threefold_and_parallel_concrete` |
 
 **正交与建模边界：**与既有 `ConsumerProtection/Fraud.lean`（《消费者权益保护法》第 55 条退一赔三）正交；不建模标签说明书是否影响食品安全的事实认定与生活消费需要裁量。
+
+---
+
+## 《建设工程质量保证金管理办法》预留上限与返还期限（`CnLaw/Semantics/CivilCommercial/Contracts/ContractorPaymentRetention.lean`）
+
+外部官本依据：《建设工程质量保证金管理办法（2017修订）》（建质〔2017〕138号，2017年7月1日起施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`），第 2 条第 3 款、第 6、7、8、11 条逐字引用。本专题为现行规则正面实现核验（16 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 2 条第 3 款、第 6 条：缺陷责任期 1 年默认与 2 年上限、禁止与履约保证金及其他担保重复预留 | `effectiveDefectMonths`, `retentionPermitted` | `art2_effective_defect_months_le_24`, `art2_unstipulated_defaults_to_12_months`, `art6_pre_completion_performance_bond_forbids_retention`, `art6_alternative_guarantee_forbids_retention`, `art6_post_completion_without_alt_permits_retention` |
+| 第 7 条：3% 交叉相乘上限、合规与超额拆解守恒及银行保函同口径 | `withinThreePercentCap`, `legalRetentionCentiFen`, `excessRetentionCentiFen` | `art7_retention_split_conserved`, `art7_within_cap_iff_zero_excess`, `art7_bank_guarantee_same_cap_as_cash` |
+| 第 8 条、第 11 条：发包人原因 90 天自动起算、14 天核实与催告 14 天视同认可及具体算例 | `autoEnteredDefectPeriod`, `within14Days`, `deemedApprovedReturn`, `refundDueDay` | `art8_employer_delay_90_day_boundary`, `art8_contractor_fault_or_missing_report_no_auto_entry`, `art11_14_day_period_boundaries`, `art11_no_urge_no_deemed_approval`, `art11_replied_prevents_deemed_approval`, `art11_default_refund_due_14_days`, `art2_6_7_cap_and_no_double_concrete`, `art8_11_periods_concrete` |
+
+**正交与建模边界：**与既有 `ConstructionPricePriority.lean`、`ConstructionTerminationPrice.lean` 正交；不建模工程缺陷成因鉴定、维修费用评估及法定节假日顺延。
