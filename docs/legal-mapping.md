@@ -7109,3 +7109,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 4、7、8 条：四级分段、20% 对比与征收免征具体算例 | `evalLandAppreciationTaxHundredthFen`, `evalNetAppreciationHundredthFen` | `art7_four_brackets_concrete`, `art8_twenty_percent_comparison_concrete`, `art8_expropriation_and_non_ordinary_concrete` |
 
 **建模边界：**与既有 `Taxation/LandAppreciationTail.lean`（清算后普通住宅尾盘按季土增税）正交；不建模第 6 条扣除项目明细归集与第 9 条房地产评估价格核定。
+
+---
+
+## 《印花税法》证券单边征收、计税依据、一证多目与申报期限（`CnLaw/Semantics/Economic/Taxation/StampTaxSchedules.lean`）
+
+外部官本依据：《中华人民共和国印花税法》（中华人民共和国主席令第 89 号，2021-06-10 发布，2022-07-01 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，第 3、5、8–11、16 条逐字引用）。共 16 条公开定理，不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 3、5、8 条：四类计税依据、证券单边征收、合同/书据不含列明增值税与营业账簿合计 | `TaxBaseCategory`, `SecuritiesPartyRole`, `contractOrDeedTaxBase`, `businessBookTaxBase`, `evalSecuritiesStampTax` | `art5_four_categories_conserved`, `art3_securities_transferee_zero_tax`, `art3_securities_transferor_taxed`, `art5_contract_excludes_stated_vat`, `art5_deed_excludes_stated_vat`, `art5_missing_amount_returns_none`, `art5_business_book_base_sum` |
+| 第 9–11 条：一证多目分列不超过从高计税、多方分别计税守恒与营业账簿增量计税 | `ScheduleItem`, `separateItemsTax`, `combinedHighestRateTax`, `multipartyTaxSum`, `businessBookIncrementalTax` | `art11_business_book_incremental_zero_if_no_increase`, `art11_business_book_incremental_conserved`, `art9_separate_listing_le_highest_rate`, `art10_multiparty_tax_sum_conserved` |
+| 第 16 条：按季/按年/按次 15 日与证券按周 5 日申报解缴期限（次日起算闭区间） | `FilingSchedule`, `filingDeadlineDays`, `isTimelyFiling` | `art16_filing_missing_base_day_returns_none`, `art16_regular_filing_15_days_bounds`, `art16_securities_weekly_5_days_bounds` |
+| 第 3、5、8–11、16 条：计税与申报期限具体算例 | `contractOrDeedTaxBase`, `evalSecuritiesStampTax`, `separateItemsTax`, `isTimelyFiling` | `art3_art5_art9_art11_tax_concrete`, `art16_filing_deadlines_concrete` |
+
+**建模边界：**具体税目税率数值由附表确定并外置为十万分率参数，不建模凭证性质归类、第 6–7 条无价格核定、第 12 条免税凭证及节假日顺延。

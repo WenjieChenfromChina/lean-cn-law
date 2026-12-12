@@ -4878,6 +4878,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SmallLowProfitCIT.standard
 #print axioms CnLaw.Semantics.SmallLowProfitCIT.unavailable_iff
 #print axioms CnLaw.Semantics.SmallLowProfitCIT.year_endpoints
+-- CnLaw.Semantics.Economic.Taxation.StampTaxSchedules
+#print axioms CnLaw.Semantics.StampTaxSchedules.art10_multiparty_tax_sum_conserved
+#print axioms CnLaw.Semantics.StampTaxSchedules.art11_business_book_incremental_conserved
+#print axioms CnLaw.Semantics.StampTaxSchedules.art11_business_book_incremental_zero_if_no_increase
+#print axioms CnLaw.Semantics.StampTaxSchedules.art16_filing_deadlines_concrete
+#print axioms CnLaw.Semantics.StampTaxSchedules.art16_filing_missing_base_day_returns_none
+#print axioms CnLaw.Semantics.StampTaxSchedules.art16_regular_filing_15_days_bounds
+#print axioms CnLaw.Semantics.StampTaxSchedules.art16_securities_weekly_5_days_bounds
+#print axioms CnLaw.Semantics.StampTaxSchedules.art3_art5_art9_art11_tax_concrete
+#print axioms CnLaw.Semantics.StampTaxSchedules.art3_securities_transferee_zero_tax
+#print axioms CnLaw.Semantics.StampTaxSchedules.art3_securities_transferor_taxed
+#print axioms CnLaw.Semantics.StampTaxSchedules.art5_business_book_base_sum
+#print axioms CnLaw.Semantics.StampTaxSchedules.art5_contract_excludes_stated_vat
+#print axioms CnLaw.Semantics.StampTaxSchedules.art5_deed_excludes_stated_vat
+#print axioms CnLaw.Semantics.StampTaxSchedules.art5_four_categories_conserved
+#print axioms CnLaw.Semantics.StampTaxSchedules.art5_missing_amount_returns_none
+#print axioms CnLaw.Semantics.StampTaxSchedules.art9_separate_listing_le_highest_rate
 -- CnLaw.Semantics.Economic.Taxation.TaxRecovery
 #print axioms CnLaw.Semantics.TaxRecovery.end_day_examples
 #print axioms CnLaw.Semantics.TaxRecovery.extension_iff
