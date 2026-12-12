@@ -7178,3 +7178,18 @@ External official source: Civil Procedure Law of the PRC (2023 Amendment) (Presi
 | Arts. 171, 85: concrete `decide` examples | `evalAppealTimeliness` | `art171_art85_judgment_and_ruling_concrete`, `art85_holiday_and_mailing_concrete` |
 
 **Scope boundaries:** Orthogonal to `CivilProcedure/AppealPanel.lean` (Arts. 41-43); does not model foreign-related 30-day appeal periods or service validity disputes.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Retrial Application Window (`CnLaw/Semantics/Procedural/CivilProcedure/RetrialApplicationWindow.lean`)
+
+External official source: Civil Procedure Law of the PRC (2023 Amendment) (Presidential Order No. 11, effective 2024-01-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. Article-number correction: 6-month retrial window is Art. 216 (not Art. 212). Positive verification (16 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 216: four special grounds `[1,3,12,13]`, dual start dates, 180-day approximation, and `Option Nat` preservation | `SpecialKnowledgeGround`, `retrialStartDay`, `evalRetrialApplication` | `art216_four_special_grounds_conserved`, `art216_special_ground_number_injective`, `art216_missing_start_day_returns_none`, `art216_missing_application_day_returns_none`, `art216_general_start_day_excluded`, `art216_general_next_day_timely`, `art216_general_deadline_and_after`, `art216_special_ground_uses_knowledge_day` |
+| Arts. 212, 213: mediation retrial prerequisites and absolute divorce bar | `EffectiveInstrumentKind`, `evalRetrialApplication` | `art213_divorce_always_barred`, `art212_mediation_requires_statutory_defect`, `art212_mediation_timely_with_defect` |
+| Art. 215: 3-month court review period and president-approved extension | `RetrialReviewInput`, `evalRetrialReviewPeriod` | `art215_missing_review_dates_returns_none`, `art215_review_start_and_deadline`, `art215_president_extension_extends_review` |
+| Arts. 212, 213, 215, 216: concrete `decide` examples | `evalRetrialApplication`, `evalRetrialReviewPeriod` | `art216_art213_art212_window_concrete`, `art215_review_period_concrete` |
+
+**Scope boundaries:** Does not model substantive proof of Art. 211 grounds, Art. 214 copy service/response deadlines, or court-level jurisdiction selection.

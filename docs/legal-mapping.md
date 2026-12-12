@@ -7206,3 +7206,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 171、85 条：综合具体算例 | `evalAppealTimeliness` | `art171_art85_judgment_and_ruling_concrete`, `art85_holiday_and_mailing_concrete` |
 
 **建模边界：**与既有 `CivilProcedure/AppealPanel.lean`（第 41–43 条合议庭组成）正交；不建模涉外 30 日上诉期与送达效力争议。
+
+---
+
+## 《中华人民共和国民事诉讼法（2023 修正）》申请再审期限与审查期（`CnLaw/Semantics/Procedural/CivilProcedure/RetrialApplicationWindow.lean`）
+
+外部官本依据：《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2024-01-01 施行），经聚法现行有效版本核对，暂未收录于仓库 `corpus/`（来源 `batch5_fulltexts/civil_procedure_law.txt`）。条号勘误：申请再审六个月期限在 2023 修正版为第 216 条（非第 212 条）。本专题为现行规则正面核验（16 条公开定理）。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 216 条：四类特殊事由项号 `[1,3,12,13]`、双起算点、180 日近似期限与缺失日期 `none` 保留 | `SpecialKnowledgeGround`, `retrialStartDay`, `evalRetrialApplication` | `art216_four_special_grounds_conserved`, `art216_special_ground_number_injective`, `art216_missing_start_day_returns_none`, `art216_missing_application_day_returns_none`, `art216_general_start_day_excluded`, `art216_general_next_day_timely`, `art216_general_deadline_and_after`, `art216_special_ground_uses_knowledge_day` |
+| 第 212、213 条：调解书再审要件与解除婚姻关系裁判绝对禁止再审 | `EffectiveInstrumentKind`, `evalRetrialApplication` | `art213_divorce_always_barred`, `art212_mediation_requires_statutory_defect`, `art212_mediation_timely_with_defect` |
+| 第 215 条：三个月审查期限（90 日近似）与院长批准延长 | `RetrialReviewInput`, `evalRetrialReviewPeriod` | `art215_missing_review_dates_returns_none`, `art215_review_start_and_deadline`, `art215_president_extension_extends_review` |
+| 第 212、213、215、216 条：综合具体算例 | `evalRetrialApplication`, `evalRetrialReviewPeriod` | `art216_art213_art212_window_concrete`, `art215_review_period_concrete` |
+
+**建模边界：**不建模第二百一十一条各项再审事由实体成立与否、第二百一十四条送达与答辩程序及管辖法院层级选择。
