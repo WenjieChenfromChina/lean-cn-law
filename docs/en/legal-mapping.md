@@ -7208,3 +7208,18 @@ External official source: Arbitration Law of the PRC (2025 Revision) (Presidenti
 | Arts. 71-74, 77: concrete `decide` examples | `evalSetAsideWindow`, `evalSetAsideMerits`, `evalAdjudicationPeriod` | `art71_art72_concrete`, `art73_art74_art77_concrete` |
 
 **Scope boundaries:** Does not model factual proof of Art. 71 grounds, Art. 76 non-enforcement, or Art. 83 foreign-related award set-aside.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Service of Process and Deemed-Service Periods (`CnLaw/Semantics/Procedural/CivilProcedure/ServiceOfProcessPeriods.lean`)
+
+External official statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Arts. 88-91 and 95 quoted verbatim). Positive rule verification (18 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 88-91, 95: five domestic service methods conservation/injectivity and five direct-service recipient kinds | `ServiceMethod`, `serviceMethodNumber`, `allServiceMethods`, `DirectRecipientKind`, `allDirectRecipientKinds` | `art88_95_five_service_methods_conserved`, `art88_95_service_method_number_injective`, `art88_five_direct_recipients_conserved` |
+| Arts. 88, 91: direct receipt sign-off date, postal receipt date, and `Option Nat` missing-date preservation | `ServiceInput`, `ServiceStatus`, `evalService` | `art88_direct_service_uses_receipt_sign_day`, `art88_direct_missing_date_returns_none`, `art91_postal_service_uses_receipt_day` |
+| Arts. 89-90: left-at-residence refusal precondition/modes, electronic consent/confirmability, and paper-copy duty | `LeftAtResidenceMode`, `evalService`, `mustProvidePaperCopy` | `art89_left_without_refusal_invalid`, `art89_left_missing_mode_or_date_returns_none`, `art89_left_valid_served_on_record_day`, `art90_electronic_without_consent_invalid`, `art90_electronic_unconfirmable_invalid`, `art90_electronic_valid_served_on_system_arrival_day`, `art90_paper_copy_duty_iff` |
+| Art. 95 & concrete example: public-notice precondition, 30-day pending vs. deemed-served boundary, and concrete `decide` example | `publicNoticePeriodDays`, `publicNoticeDeemedDay`, `evalService` | `art95_public_notice_without_precondition_invalid`, `art95_public_notice_before_30_days_pending`, `art95_public_notice_on_or_after_30_days_served`, `art95_public_notice_exact_30_day_gap`, `art88_91_95_service_periods_concrete` |
+
+**Scope boundaries:** Not modeled: service-address confirmation forms, the 60-day foreign-related public-notice period (Art. 283), factual determinations of unknown whereabouts or confirmability, or statutory holiday end-day adjustments.
