@@ -249,6 +249,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt
 import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionMortgagePriority
 import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionPricePriority
 import CnLaw.Semantics.CivilCommercial.Contracts.ConstructionTerminationPrice
+import CnLaw.Semantics.CivilCommercial.Contracts.ContractorPaymentRetention
 import CnLaw.Semantics.CivilCommercial.Contracts.CreditSupport
 import CnLaw.Semantics.CivilCommercial.Contracts.CreditorRevocation
 import CnLaw.Semantics.CivilCommercial.Contracts.CreditorSubrogation

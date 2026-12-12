@@ -6976,3 +6976,17 @@ External official statute: *Food Safety Law of the PRC (2025 Amendment)* (promul
 | Art. 148(1)–(2): parallel conservation with actual loss, `Option Nat` non-zeroing, and concrete examples | `totalCompensationFen` | `art148_parallel_compensation_conserved`, `art148_missing_base_returns_none`, `art148_tenfold_floor_concrete`, `art148_threefold_and_parallel_concrete` |
 
 **Orthogonality & scope boundaries:** Orthogonal to `ConsumerProtection/Fraud.lean` (Consumer Protection Law Art. 55). Not modeled: factual determination of label-defect safety impact or personal-consumption scope.
+
+---
+
+## Construction Quality Deposit Measures Retention & Return (`CnLaw/Semantics/CivilCommercial/Contracts/ContractorPaymentRetention.lean`)
+
+External official statute: *Administrative Measures for Construction Quality Retention Deposits (2017 Revision)* (Jian Zhi [2017] No. 138, effective 2017-07-01; verified against Jufa, not yet in `corpus/`), Arts. 2(3), 6, 7, 8, 11 quoted verbatim. Positive rule verification (16 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 2(3), 6: 1-year default / 2-year cap and non-duplication rules | `effectiveDefectMonths`, `retentionPermitted` | `art2_effective_defect_months_le_24`, `art2_unstipulated_defaults_to_12_months`, `art6_pre_completion_performance_bond_forbids_retention`, `art6_alternative_guarantee_forbids_retention`, `art6_post_completion_without_alt_permits_retention` |
+| Art. 7: exact 3% cap, split conservation, and bank guarantee parity | `withinThreePercentCap`, `legalRetentionCentiFen`, `excessRetentionCentiFen` | `art7_retention_split_conserved`, `art7_within_cap_iff_zero_excess`, `art7_bank_guarantee_same_cap_as_cash` |
+| Arts. 8, 11: 90-day auto-entry, 14+14-day verification/urge deemed approval, and concrete examples | `autoEnteredDefectPeriod`, `within14Days`, `deemedApprovedReturn`, `refundDueDay` | `art8_employer_delay_90_day_boundary`, `art8_contractor_fault_or_missing_report_no_auto_entry`, `art11_14_day_period_boundaries`, `art11_no_urge_no_deemed_approval`, `art11_replied_prevents_deemed_approval`, `art11_default_refund_due_14_days`, `art2_6_7_cap_and_no_double_concrete`, `art8_11_periods_concrete` |
+
+**Orthogonality & scope boundaries:** Orthogonal to `ConstructionPricePriority.lean` and `ConstructionTerminationPrice.lean`. Not modeled: technical defect-cause appraisal, repair cost valuation, or holiday extensions.
