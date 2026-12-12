@@ -1630,6 +1630,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.sources_exist
 #print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.unresolved_iff
 #print axioms CnLaw.Semantics.ConsumerDefectPunitiveCap.zero_loss_cap
+-- CnLaw.Semantics.CivilCommercial.ConsumerProtection.FoodSafetyTenfold
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_compliant_food_no_liability
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_floor_at_least_1000_yuan
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_floor_supplement_conserved
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_harmless_label_defect_excluded
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_harmless_label_keeps_actual_loss
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_missing_base_returns_none
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_optimal_dominates_all_three
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_parallel_compensation_conserved
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_producer_strict_liability
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_seller_without_knowledge_no_punitive
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_tenfold_at_least_100_yuan_no_floor_topup
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_tenfold_below_100_yuan_hits_floor
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_tenfold_floor_concrete
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_threefold_above_floor_no_topup
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_threefold_and_parallel_concrete
+#print axioms CnLaw.Semantics.FoodSafetyTenfold.art148_threefold_below_floor_hits_floor
 -- CnLaw.Semantics.CivilCommercial.ConsumerProtection.FoodSplitQuantity
 #print axioms CnLaw.Semantics.FoodSplitQuantity.allocated_total
 #print axioms CnLaw.Semantics.FoodSplitQuantity.append_remaining

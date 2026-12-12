@@ -6962,3 +6962,17 @@ External official statute: *SPC Interpretation on Medical Damage Liability Dispu
 | Arts. 23–24: 2x punitive cap, cross-region higher standard, and concrete examples | `PunitiveClaim`, `supportedPunitiveFen`, `selectCrossRegionStandard` | `art23_punitive_cap_and_total_bound`, `art23_missing_element_no_punitive`, `art23_missing_amount_returns_none`, `art24_single_external_hospital_standard`, `art24_two_external_hospitals_higher_standard`, `art24_no_liable_hospital_returns_none`, `art12_17_23_concrete`, `art21_22_24_concrete` |
 
 **Orthogonality & scope boundaries:** Orthogonal to Batch 4 `MedicalThreeImmunities.lean` (Civil Code Art. 1224). Not modeled: factual fault appraisal, Arts. 13–15 expert witness procedure, or judicial damage valuation.
+
+---
+
+## Food Safety Law Tenfold-Price / Threefold-Loss Punitive Damages (`CnLaw/Semantics/CivilCommercial/ConsumerProtection/FoodSafetyTenfold.lean`)
+
+External official statute: *Food Safety Law of the PRC (2025 Amendment)* (promulgated 2025-09-12, effective 2025-12-01; verified against Jufa, not yet in `corpus/`), Art. 148(1)–(2) quoted verbatim. Positive rule verification (16 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 148(2): producer strict liability, seller knowledge, and harmless-label proviso | `DefendantRole`, `punitiveTriggered` | `art148_producer_strict_liability`, `art148_seller_without_knowledge_no_punitive`, `art148_harmless_label_defect_excluded`, `art148_compliant_food_no_liability`, `art148_harmless_label_keeps_actual_loss` |
+| Art. 148(2): tenfold price / threefold loss, 1,000-yuan floor conservation, and optimal choice | `minPunitiveFloorFen`, `rawPunitiveFen`, `floorSupplementFen`, `increasedCompensationFen`, `optimalIncreasedFen` | `art148_floor_at_least_1000_yuan`, `art148_floor_supplement_conserved`, `art148_tenfold_at_least_100_yuan_no_floor_topup`, `art148_tenfold_below_100_yuan_hits_floor`, `art148_threefold_above_floor_no_topup`, `art148_threefold_below_floor_hits_floor`, `art148_optimal_dominates_all_three` |
+| Art. 148(1)–(2): parallel conservation with actual loss, `Option Nat` non-zeroing, and concrete examples | `totalCompensationFen` | `art148_parallel_compensation_conserved`, `art148_missing_base_returns_none`, `art148_tenfold_floor_concrete`, `art148_threefold_and_parallel_concrete` |
+
+**Orthogonality & scope boundaries:** Orthogonal to `ConsumerProtection/Fraud.lean` (Consumer Protection Law Art. 55). Not modeled: factual determination of label-defect safety impact or personal-consumption scope.

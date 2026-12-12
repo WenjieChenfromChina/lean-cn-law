@@ -234,6 +234,7 @@ import CnLaw.Semantics.CivilCommercial.Company.ShareholderInspection
 import CnLaw.Semantics.CivilCommercial.Company.Transactions
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Defect
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.DefectPunitiveCap
+import CnLaw.Semantics.CivilCommercial.ConsumerProtection.FoodSafetyTenfold
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.FoodSplitQuantity
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Fraud
 import CnLaw.Semantics.CivilCommercial.ConsumerProtection.OnlineReturns
