@@ -4518,6 +4518,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.UnpaidWagesSentencing.unconfirmed_severity_stays_open
 
 -- === CnLaw.Semantics.Economic ===
+-- CnLaw.Semantics.Economic.Finance.DepositInsuranceCap
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art19_day7_timely
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art19_day8_overdue
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art19_four_trigger_events
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art19_missing_date_returns_none
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art19_seven_workdays_concrete
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art19_start_workday_excluded
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art4_art5_cap_boundary_concrete
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art4_art5_excluded_account_zero_contribution
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art4_excluded_categories_not_insured
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art4_rmb_and_fx_insured
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art5_above_cap_capped_and_excess_pos
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art5_missing_accounts_returns_none
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art5_payout_and_excess_conserved
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art5_payout_bounded_by_cap
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art5_subrogation_and_excess_conserved
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art5_subrogation_equals_payout
+#print axioms CnLaw.Semantics.DepositInsuranceCap.art5_within_cap_full_payout
 -- CnLaw.Semantics.Economic.FinancialRegulation.BeneficialOwnership
 #print axioms CnLaw.Semantics.BeneficialOwnership.capital_threshold
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_iff

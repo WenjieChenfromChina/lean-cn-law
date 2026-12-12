@@ -7033,3 +7033,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 17–18 条：五档时效与利益返还联动具体算例 | `evalBillLimitation`, `evalBillLifecycle` | `art17_five_categories_concrete`, `art18_restitution_concrete` |
 
 **建模边界：**本模块不建模票据签章形式要件与基础交易关系，亦不建模时效中止、中断与跨月跨年具体公历日数换算。与既有 `LostBillNotice.lean` 及 `CivilTimeLimits.lean` 条文不重叠、分工互补。
+
+---
+
+## 《存款保险条例》偿付限额与 7 个工作日偿付（`CnLaw/Semantics/Economic/Finance/DepositInsuranceCap.lean`）
+
+外部官本依据：《存款保险条例（2015）》（国务院令第 660 号，2015-05-01 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`；第四条、第五条与第十九条逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 4 条：被保险存款范围（人民币与外币）及同业、高管与其他除外情形 | `DepositCategory`, `isInsuredDepositCategory`, `accountInsuredAmountFen` | `art4_rmb_and_fx_insured`, `art4_excluded_categories_not_insured`, `art4_art5_excluded_account_zero_contribution` |
+| 第 5 条：50 万元（50,000,000 分）限额合并计算、超额清算守恒、同顺位代位债权与缺失清单保留 | `statutoryMaxCapFen`, `aggregateInsuredBalanceFen`, `computeStatutoryRepayment`, `evalDepositInsuranceClaim` | `art5_payout_and_excess_conserved`, `art5_payout_bounded_by_cap`, `art5_within_cap_full_payout`, `art5_above_cap_capped_and_excess_pos`, `art5_subrogation_equals_payout`, `art5_subrogation_and_excess_conserved`, `art5_missing_accounts_returns_none` |
+| 第 19 条：四类偿付触发情形、7 个工作日（自次日起算）期限及 `Option Nat` 缺失分支 | `RepaymentTriggerEvent`, `allRepaymentTriggers`, `evalRepaymentTimeliness` | `art19_four_trigger_events`, `art19_missing_date_returns_none`, `art19_start_workday_excluded`, `art19_day7_timely`, `art19_day8_overdue` |
+| 第 4、5、19 条：50 万元差 1 分具体算例与 7 个工作日偿付具体算例 | `computeStatutoryRepayment`, `evalRepaymentTimeliness` | `art4_art5_cap_boundary_concrete`, `art19_seven_workdays_concrete` |
+
+**建模边界：**本模块不建模保费费率与风险处置方案选择，亦不建模外币汇率折算、第 5 条第 4 款社保基金与住房公积金另行偿付办法及投保机构清算实际清偿率。与既有 `Bankruptcy/Deposit.lean` 及 `Insurance/Subrogation.lean` 条文不重叠、分工互补。

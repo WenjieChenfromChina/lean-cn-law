@@ -7005,3 +7005,18 @@ External official source: Negotiable Instruments Law of the PRC (2004) (Presiden
 | Arts. 17-18: concrete `decide` examples covering limitation boundaries and Art. 18 handover | `evalBillLimitation`, `evalBillLifecycle` | `art17_five_categories_concrete`, `art18_restitution_concrete` |
 
 **Scope boundaries:** Not modeled: negotiable instrument signature formal requirements, underlying commercial transactions, limitation suspension/interruption, or exact calendar month/leap-year day counts. Non-overlapping and complementary to `LostBillNotice.lean` and `CivilTimeLimits.lean`.
+
+---
+
+## Deposit Insurance Regulation Cap and 7-Workday Repayment (`CnLaw/Semantics/Economic/Finance/DepositInsuranceCap.lean`)
+
+External official source: Deposit Insurance Regulation (2015) (State Council Decree No. 660, effective 2015-05-01, verified against Jufa current effective text, not yet in repository `corpus/`; Arts. 4, 5, 19 quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 4: insured RMB/FX deposits and interbank/executive/agency-excluded categories | `DepositCategory`, `isInsuredDepositCategory`, `accountInsuredAmountFen` | `art4_rmb_and_fx_insured`, `art4_excluded_categories_not_insured`, `art4_art5_excluded_account_zero_contribution` |
+| Art. 5: 50,000,000 fen cap aggregation, payout-plus-excess conservation, equal-priority subrogation, and `Option` missing accounts | `statutoryMaxCapFen`, `aggregateInsuredBalanceFen`, `computeStatutoryRepayment`, `evalDepositInsuranceClaim` | `art5_payout_and_excess_conserved`, `art5_payout_bounded_by_cap`, `art5_within_cap_full_payout`, `art5_above_cap_capped_and_excess_pos`, `art5_subrogation_equals_payout`, `art5_subrogation_and_excess_conserved`, `art5_missing_accounts_returns_none` |
+| Art. 19: four repayment triggers, 7-workday deadline with next-workday start, and `Option Nat` missing dates | `RepaymentTriggerEvent`, `allRepaymentTriggers`, `evalRepaymentTimeliness` | `art19_four_trigger_events`, `art19_missing_date_returns_none`, `art19_start_workday_excluded`, `art19_day7_timely`, `art19_day8_overdue` |
+| Arts. 4, 5, 19: concrete `decide` examples at 500,000.00 vs. 500,000.01 yuan and workday 17 vs. 18 | `computeStatutoryRepayment`, `evalRepaymentTimeliness` | `art4_art5_cap_boundary_concrete`, `art19_seven_workdays_concrete` |
+
+**Scope boundaries:** Not modeled: premium rate schedules, risk disposal option selection, foreign-exchange conversion rules, Art. 5(4) separate rules for social insurance and housing provident funds, or actual liquidation recovery ratios. Non-overlapping and complementary to `Bankruptcy/Deposit.lean` and `Insurance/Subrogation.lean`.
