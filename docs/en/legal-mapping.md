@@ -7096,3 +7096,20 @@ External official text: Stamp Tax Law of the PRC (Presidential Order No. 89, ena
 | Arts. 3, 5, 8-11, 16: concrete `decide` examples for taxation and filing windows | `contractOrDeedTaxBase`, `evalSecuritiesStampTax`, `separateItemsTax`, `isTimelyFiling` | `art3_art5_art9_art11_tax_concrete`, `art16_filing_deadlines_concrete` |
 
 **Scope boundaries:** Specific schedule rates are parameterized externally in `1/100000` units; instrument classification, Arts. 6-7 unpriced valuation, Art. 12 exemptions, and holiday extensions are not modeled.
+
+---
+
+## R&D Super-Deduction Policy (`CnLaw/Semantics/Economic/Taxation/RdSuperDeduction.lean`)
+
+External official texts: MOF/STA Announcement No. 7 of 2023 (issued 2023-03-26, effective 2023-01-01), CaiShui [2015] No. 119, and CaiShui [2018] No. 64 (verified via Jufa currently effective editions, not yet in repository `corpus/`; core rules quoted verbatim). 18 public theorems; no new `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| 2023 Announcement No. 7 Art. 1: 100% expensed super-deduction, 200% capitalized amortization, equality | `RdAccountingTreatment`, `totalPreTaxDeductionFen`, `extraSuperDeductionFen` | `announcement7_expense_super_deduction_100pct`, `announcement7_intangible_amortization_200pct`, `announcement7_equal_base_same_total_deduction` |
+| CaiShui [2015] No. 119 Art. 1(1)(6): 10% other-expense cap in `1/9` fen arithmetic | `otherExpenseEligibleNinthFen`, `totalEligibleRdNinthFen` | `notice119_other_expense_cap_never_exceeds_10pct`, `notice119_other_expense_within_limit_full_inclusion`, `notice119_other_expense_above_limit_exact_10pct` |
+| CaiShui [2015] No. 119 Art. 2(1): 80% domestic entrustment for principal, 0 for trustee | `EntrustmentRole`, `domesticEntrustmentEligibleHundredthFen` | `notice119_domestic_entrustment_80pct_and_trustee_zero`, `notice119_domestic_entrustment_strictly_below_full` |
+| CaiShui [2018] No. 64 Arts. 1 & 6: overseas institution 80% & 2/3 domestic dual caps, monotonicity, individual exclusion | `OverseasCounterparty`, `overseasEntrustmentEligibleThreeHundredthFen` | `notice64_overseas_institution_within_both_caps`, `notice64_overseas_individual_always_zero`, `notice64_overseas_zero_domestic_blocks_overseas`, `notice64_overseas_monotone_in_actual_and_domestic` |
+| CaiShui [2015] No. 119 Arts. 3(2), 4, 5(1): 7 excluded industries, audit-assessed resident, separate accounting, `Option Nat` | `ExcludedIndustry`, `RdEnterpriseQualification`, `evalExtraSuperDeductionFen` | `negative_list_seven_industries_conserved`, `negative_list_industry_injective`, `notice119_ineligible_enterprise_zero`, `notice119_missing_expense_returns_none` |
+| Concrete `decide` examples across all rules | `totalPreTaxDeductionFen`, `otherExpenseEligibleNinthFen`, `domesticEntrustmentEligibleHundredthFen`, `overseasEntrustmentEligibleThreeHundredthFen`, `evalExtraSuperDeductionFen` | `rd_super_deduction_concrete_2023_and_other_cap`, `rd_entrustment_domestic_and_overseas_concrete` |
+
+**Scope boundaries:** Does not model the 50% primary-revenue industry test, 120%/220% special semiconductor/machine-tool policies, transfer-pricing adjustments, or technology-contract registration procedures.

@@ -467,6 +467,7 @@ import CnLaw.Semantics.Economic.Taxation.PersonalPensionTax
 import CnLaw.Semantics.Economic.Taxation.ProductionMachineDepreciation
 import CnLaw.Semantics.Economic.Taxation.PropertyTaxRates
 import CnLaw.Semantics.Economic.Taxation.PublicBenefitDonation
+import CnLaw.Semantics.Economic.Taxation.RdSuperDeduction
 import CnLaw.Semantics.Economic.Taxation.RetirementAnnuity
 import CnLaw.Semantics.Economic.Taxation.SmallLowProfitCIT
 import CnLaw.Semantics.Economic.Taxation.StampTaxSchedules

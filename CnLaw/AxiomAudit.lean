@@ -4858,6 +4858,25 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PublicBenefitDonation.rejects_fractional_cap
 #print axioms CnLaw.Semantics.PublicBenefitDonation.total_deducted
 #print axioms CnLaw.Semantics.PublicBenefitDonation.worked_example
+-- CnLaw.Semantics.Economic.Taxation.RdSuperDeduction
+#print axioms CnLaw.Semantics.RdSuperDeduction.announcement7_equal_base_same_total_deduction
+#print axioms CnLaw.Semantics.RdSuperDeduction.announcement7_expense_super_deduction_100pct
+#print axioms CnLaw.Semantics.RdSuperDeduction.announcement7_intangible_amortization_200pct
+#print axioms CnLaw.Semantics.RdSuperDeduction.negative_list_industry_injective
+#print axioms CnLaw.Semantics.RdSuperDeduction.negative_list_seven_industries_conserved
+#print axioms CnLaw.Semantics.RdSuperDeduction.notice119_domestic_entrustment_80pct_and_trustee_zero
+#print axioms CnLaw.Semantics.RdSuperDeduction.notice119_domestic_entrustment_strictly_below_full
+#print axioms CnLaw.Semantics.RdSuperDeduction.notice119_ineligible_enterprise_zero
+#print axioms CnLaw.Semantics.RdSuperDeduction.notice119_missing_expense_returns_none
+#print axioms CnLaw.Semantics.RdSuperDeduction.notice119_other_expense_above_limit_exact_10pct
+#print axioms CnLaw.Semantics.RdSuperDeduction.notice119_other_expense_cap_never_exceeds_10pct
+#print axioms CnLaw.Semantics.RdSuperDeduction.notice119_other_expense_within_limit_full_inclusion
+#print axioms CnLaw.Semantics.RdSuperDeduction.notice64_overseas_individual_always_zero
+#print axioms CnLaw.Semantics.RdSuperDeduction.notice64_overseas_institution_within_both_caps
+#print axioms CnLaw.Semantics.RdSuperDeduction.notice64_overseas_monotone_in_actual_and_domestic
+#print axioms CnLaw.Semantics.RdSuperDeduction.notice64_overseas_zero_domestic_blocks_overseas
+#print axioms CnLaw.Semantics.RdSuperDeduction.rd_entrustment_domestic_and_overseas_concrete
+#print axioms CnLaw.Semantics.RdSuperDeduction.rd_super_deduction_concrete_2023_and_other_cap
 -- CnLaw.Semantics.Economic.Taxation.RetirementAnnuity
 #print axioms CnLaw.Semantics.RetirementAnnuity.annual_table
 #print axioms CnLaw.Semantics.RetirementAnnuity.enterprise_9000
