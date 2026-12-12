@@ -4851,6 +4851,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.TaxRecovery.one_fen_boundary
 #print axioms CnLaw.Semantics.TaxRecovery.ordinary_iff
 #print axioms CnLaw.Semantics.TaxRecovery.outside_iff
+-- CnLaw.Semantics.Economic.Taxation.UrbanLandUseTaxBrackets
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art3_art4_annual_tax_bounded
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art3_missing_area_returns_none
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art4_art5_underdeveloped_concrete
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art4_bracket_strict_monotonicity
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art4_four_brackets_exact_fen
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art4_max_is_twenty_times_min
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art5_exceeding_30pct_reduction_rejected
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art5_reduction_bound_iff_floor
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art5_unapproved_cannot_go_below_min
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art5_underdeveloped_floor_exact_fen
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art9_arable_land_start_month
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art9_arable_vs_non_arable_gap
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art9_missing_month_returns_none
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art9_new_expropriation_concrete
+#print axioms CnLaw.Semantics.UrbanLandUseTaxBrackets.art9_non_arable_land_start_month
 -- CnLaw.Semantics.Economic.Taxation.UrbanMaintenanceTaxRates
 #print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art2_art5_concrete_rates_and_exemption
 #print axioms CnLaw.Semantics.UrbanMaintenanceTaxRates.art2_excess_refund_zeroes_base

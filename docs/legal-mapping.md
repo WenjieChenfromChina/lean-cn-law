@@ -7064,3 +7064,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 外置附征接口与第 2–5 条具体算例 | `evalUmctWithExternalSurcharge`, `evalUmct` | `external_surcharge_none_equals_umct`, `external_surcharge_additive_exact`, `art2_art5_concrete_rates_and_exemption`, `external_surcharge_concrete` |
 
 **建模边界：**本模块不建模增值税与消费税主税计算，亦不建模第 4 条第 2 款省级纳税人所在地具体认定、第 6 条国务院专项减免以及未纳入本次逐字官本的教育费附加与地方教育附加法定规则。与既有 `VatGeneralMainline.lean`、`VatCreditCarryforward.lean` 及 `TaxRecovery.lean` 条文不重叠、分工互补。
+
+---
+
+## 《城镇土地使用税暂行条例》四档税额幅度与起缴时点（`CnLaw/Semantics/Economic/Taxation/UrbanLandUseTaxBrackets.lean`）
+
+外部官本依据：《中华人民共和国城镇土地使用税暂行条例》（国务院令第 709 号，2019-03-02 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`；第三条、第四条、第五条第三款与第九条逐字引用）。本专题为现行规则正面实现核验（15 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 3–4 条：四档每平方米年税额（分）、20 倍上下限比例不变量、严格递增与年税额界限 | `CityBracket`, `minAnnualRateFen`, `maxAnnualRateFen`, `evalAnnualLandUseTaxFen` | `art4_four_brackets_exact_fen`, `art4_max_is_twenty_times_min`, `art4_bracket_strict_monotonicity`, `art3_missing_area_returns_none`, `art3_art4_annual_tax_bounded` |
+| 第 5 条第 3 款：经济落后地区降低不超过最低税额 30% 的精确交叉相乘等价性与超限拒绝 | `underdevelopedFloorRateFen`, `reductionWithin30Pct`, `isValidApplicableRate` | `art5_underdeveloped_floor_exact_fen`, `art5_reduction_bound_iff_floor`, `art5_unapproved_cannot_go_below_min`, `art5_exceeding_30pct_reduction_rejected` |
+| 第 9 条：新征收耕地满 1 年（12 个月）与非耕地次月（+1 个月）起缴及 `Option Nat` 缺失分支 | `ExpropriatedLandKind`, `startDelayMonths`, `evalNewLandCommencement` | `art9_missing_month_returns_none`, `art9_arable_land_start_month`, `art9_non_arable_land_start_month`, `art9_arable_vs_non_arable_gap` |
+| 第 3、4、5、9 条：大城市 105 分/104 分与新征耕地/非耕地起缴具体算例 | `evalAnnualLandUseTaxFen`, `evalNewLandCommencement` | `art4_art5_underdeveloped_concrete`, `art9_new_expropriation_concrete` |
+
+**建模边界：**本模块不建模地方具体土地等级划分，亦不建模第 5 条第 3 款后段经济发达地区报财政部批准提高税额、第 6 条法定免税用地、第 7 条困难减免及第 8 条分期缴纳期限。与既有 `LandAppreciationTail.lean` 条文不重叠、分工互补。
