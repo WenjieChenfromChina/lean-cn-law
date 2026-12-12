@@ -7051,3 +7051,18 @@ External official source: Interim Regulation on Urban Land Use Tax of the PRC (S
 | Arts. 3, 4, 5, 9: concrete `decide` examples at 105 vs. 104 fen and months 21/22 vs. 10/11 | `evalAnnualLandUseTaxFen`, `evalNewLandCommencement` | `art4_art5_underdeveloped_concrete`, `art9_new_expropriation_concrete` |
 
 **Scope boundaries:** Not modeled: local land grade classifications, Art. 5(3) Ministry of Finance approvals for higher rates in developed regions, Art. 6 statutory exemptions, Art. 7 hardship reductions, or Art. 8 provincial installment schedules. Non-overlapping and complementary to `LandAppreciationTail.lean`.
+
+---
+
+## Property Tax Regulation (2011 Revision) Rates, Tax Bases, and Exemptions (`CnLaw/Semantics/Economic/Taxation/PropertyTaxRates.lean`)
+
+External official text: Interim Regulation of the PRC on Property Tax (2011 Revision; Guo Fa [1986] No. 90, amended by State Council Decree No. 588, effective 2011-01-08; verified via Jufa currently effective text, not yet in repository `corpus/`; Arts. 3-5 quoted verbatim). Positive verification (16 public theorems); no new `SEMANTIC_FAULTS`.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 5: five statutory exempt categories, injectivity, and zero tax | `ExemptCategory`, `exemptCategoryNumber`, `allExemptCategories`, `evalPropertyTaxHundredThousandthFen` | `art5_five_exempt_categories_conserved`, `art5_exempt_category_number_injective`, `art5_exempt_property_zero_tax` |
+| Art. 3: 10%-30% deduction bounds, residual conservation, monotonicity, and `none` preservation | `isValidDeductionPct`, `residualHundredthFen`, `deductedHundredthFen`, `TaxBasis` | `art3_valid_deduction_pct_bounds`, `art3_residual_plus_deducted_conserved`, `art3_residual_monotone_in_deduction`, `art3_missing_original_returns_none`, `art3_invalid_deduction_pct_returns_none`, `art3_missing_rent_returns_none` |
+| Art. 4: exact 1.2% vs 12% rates, 10x ratio, 0.84%-1.08% bounds, and monotonicity | `taxFromResidualTenThousandthFen`, `taxFromRentTenThousandthFen`, `taxFromOriginalHundredThousandthFen` | `art4_rent_rate_is_ten_times_residual_rate`, `art4_from_original_ten_percent_upper_bound`, `art4_from_original_thirty_percent_lower_bound`, `art4_exact_conversion_for_yuan_original`, `art3_art4_taxable_nonneg_monotone` |
+| Arts. 3-5: concrete `decide` examples for ad-valorem, rental, out-of-range, and exemptions | `evalPropertyTaxHundredThousandthFen` | `art3_art4_ad_valorem_and_rental_concrete`, `art5_exemption_and_comparison_concrete` |
+
+**Scope boundaries:** Provincial deduction ratios within 10%-30% are parameterized externally; local deduction schedules, tax-authority assessment when original value is absent, MOF ad-hoc exemptions, and Art. 6 hardship reductions are not modeled.
