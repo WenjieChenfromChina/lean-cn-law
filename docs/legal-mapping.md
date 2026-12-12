@@ -7018,3 +7018,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 8 条、第 11 条：发包人原因 90 天自动起算、14 天核实与催告 14 天视同认可及具体算例 | `autoEnteredDefectPeriod`, `within14Days`, `deemedApprovedReturn`, `refundDueDay` | `art8_employer_delay_90_day_boundary`, `art8_contractor_fault_or_missing_report_no_auto_entry`, `art11_14_day_period_boundaries`, `art11_no_urge_no_deemed_approval`, `art11_replied_prevents_deemed_approval`, `art11_default_refund_due_14_days`, `art2_6_7_cap_and_no_double_concrete`, `art8_11_periods_concrete` |
 
 **正交与建模边界：**与既有 `ConstructionPricePriority.lean`、`ConstructionTerminationPrice.lean` 正交；不建模工程缺陷成因鉴定、维修费用评估及法定节假日顺延。
+
+---
+
+## 《票据法》票据权利时效与利益返还请求权（`CnLaw/Semantics/CivilCommercial/Bills/BillLimitationPeriods.lean`）
+
+外部官本依据：《中华人民共和国票据法（2004）》（中华人民共和国主席令第 22 号，2004-08-28 施行，经聚法现行有效版本核对，暂未收录于仓库 `corpus/`；第十七条至第十八条正式原文逐字引用）。本专题为现行规则正面实现核验（18 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 17 条：四项五档票据权利时效月数、平年整日近似与递减序关系 | `BillRightCategory`, `limitationMonths`, `limitationDaysApprox`, `allBillRightCategories` | `art17_five_categories_months_and_days`, `art17_limitation_hierarchy` |
+| 第 17 条：起算日排除、次日起算、届满当日有效、届满次日消灭及 `Option Nat` 缺失保留 | `BillLimitationInput`, `BillLimitationStatus`, `evalBillLimitation` | `art17_missing_start_returns_none`, `art17_missing_exercise_returns_none`, `art17_start_day_excluded`, `art17_next_day_timely`, `art17_expiry_day_timely`, `art17_after_expiry_extinguished`, `art17_period_partition` |
+| 第 18 条：票面金额支付守恒、丧失票据权利衔接利益返还请求权及主体/余额排除 | `RestitutionClaimInput`, `RestitutionOutcome`, `unpaidBillAmountFen`, `evalRestitutionClaim` | `art18_payment_conservation`, `art18_missing_face_returns_none`, `art18_active_bill_right_no_restitution`, `art18_expired_right_triggers_restitution`, `art18_defective_record_triggers_restitution`, `art18_fully_paid_no_restitution`, `art18_non_drawer_acceptor_no_restitution` |
+| 第 17–18 条：五档时效与利益返还联动具体算例 | `evalBillLimitation`, `evalBillLifecycle` | `art17_five_categories_concrete`, `art18_restitution_concrete` |
+
+**建模边界：**本模块不建模票据签章形式要件与基础交易关系，亦不建模时效中止、中断与跨月跨年具体公历日数换算。与既有 `LostBillNotice.lean` 及 `CivilTimeLimits.lean` 条文不重叠、分工互补。
