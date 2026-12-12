@@ -7191,3 +7191,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 6 条及全案具体算例：交强险保险机构代收代缴义务与 48,000 分年额具体算例 | `WithholdingInput`, `evalInsurerWithholding` | `art6_compulsory_insurer_must_withhold`, `art6_vessel_or_exempt_no_withholding`, `art2_art3_art8_tax_concrete`, `art6_withholding_concrete` |
 
 **建模边界：**具体税目税额幅度由附表及省级政府确定并外置为参数，不建模第四条节能与新能源车船减免目录认定及第五条地方定期减免。
+
+---
+
+## 《中华人民共和国民事诉讼法（2023 修正）》第一审判决与裁定上诉期间（`CnLaw/Semantics/Procedural/CivilProcedure/AppealPeriods.lean`）
+
+外部官本依据：《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2024-01-01 施行），经聚法现行有效版本核对，暂未收录于仓库 `corpus/`（来源 `batch5_fulltexts/civil_procedure_law.txt`）。本专题为现行规则正面核验（16 条公开定理），不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 171 条：一审判决 15 日、一审裁定 10 日上诉期间与第 11–15 日分流 | `FirstInstanceDocumentKind`, `statutoryAppealDays` | `art171_judgment_days_eq_15`, `art171_ruling_days_eq_10`, `art171_judgment_minus_ruling_eq_5`, `art171_days_11_to_15_judgment_timely_ruling_expired` |
+| 第 85 条第 2 款：始日不计入、次日起算、届满当日包含与次日逾期、缺失日期 `none` 保留 | `isWithinAppealPeriod`, `evalAppealTimeliness` | `art85_missing_service_day_returns_none`, `art85_missing_filing_day_returns_none`, `art85_start_day_excluded`, `art85_next_day_included`, `art85_last_day_included`, `art85_day_after_deadline_expired` |
+| 第 85 条第 3–4 款：法定休假日顺延、天数守恒与交邮在途时间不计入 | `baseDeadline`, `effectiveDeadline`, `evalAppealTimeliness` | `art85_effective_deadline_ge_base`, `art85_window_length_conserved`, `art85_holiday_extension_cures_base_deadline`, `art85_mailing_excludes_transit_time` |
+| 第 171、85 条：综合具体算例 | `evalAppealTimeliness` | `art171_art85_judgment_and_ruling_concrete`, `art85_holiday_and_mailing_concrete` |
+
+**建模边界：**与既有 `CivilProcedure/AppealPanel.lean`（第 41–43 条合议庭组成）正交；不建模涉外 30 日上诉期与送达效力争议。

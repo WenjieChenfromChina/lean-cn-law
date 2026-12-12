@@ -3639,3 +3639,13 @@ A creditor objects on day 90. If the authority upholds the objection, it must en
 - **Art. 3 five statutory exemption categories**: bijective numbering 1..5 across all five exempt categories, reducing payable tax to 0 fen.
 - **Art. 8 acquisition-month start and exact twelfths conservation**: `monthsElapsed + monthsRemaining = 12` and `annualTaxFen * (m - 1) + annualTaxFen * (13 - m) = annualTaxFen * 12`, with `Option Nat` preserving missing or invalid months as `none`.
 - **Art. 6 compulsory motor insurer withholding and concrete examples**: verifies insurer withholding duty for taxable motor vehicles vs. non-withholding for exempt vehicles and vessels, plus concrete `decide` checks at 48,000 fen/year.
+
+---
+
+### Civil Procedure Law (2023 Amendment) Verification: First-Instance Judgment and Ruling Appeal Periods (Arts. 171, 85)
+
+`CnLaw/Semantics/Procedural/CivilProcedure/AppealPeriods.lean` provides a positive Lean 4 verification of Arts. 171 and 85 of the Civil Procedure Law of the PRC (16 public theorems, no new defect entries). **External Official Statute Notice**: Grounded in the Civil Procedure Law of the PRC (2023 Amendment) (Presidential Order No. 11, effective 2024-01-01), verified against the Jufa currently-effective text, not yet included in repository `corpus/` (full text source: `batch5_fulltexts/civil_procedure_law.txt`). Orthogonal to existing `CivilProcedure/AppealPanel.lean` (Arts. 41-43).
+
+- **Art. 171 judgment (15 days) vs. ruling (10 days) appeal periods**: verifies the 5-day gap where days 11-15 post-service remain timely for judgments but expired for rulings.
+- **Art. 85 start-day exclusion, holiday extension, and postal transit exclusion**: service day is excluded (`serviceDay < d ≤ effectiveDeadline`), externalized holiday extension preserves window conservation, mailing within period ignores transit delay, and missing `Option Nat` dates return `none`.
+- **Concrete examples**: two `decide` theorems verify start/end dates, missing dates, 3-day holiday extension, and postal transit exclusion.
