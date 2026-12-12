@@ -7124,3 +7124,20 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 3、5、8–11、16 条：计税与申报期限具体算例 | `contractOrDeedTaxBase`, `evalSecuritiesStampTax`, `separateItemsTax`, `isTimelyFiling` | `art3_art5_art9_art11_tax_concrete`, `art16_filing_deadlines_concrete` |
 
 **建模边界：**具体税目税率数值由附表确定并外置为十万分率参数，不建模凭证性质归类、第 6–7 条无价格核定、第 12 条免税凭证及节假日顺延。
+
+---
+
+## 研发费用税前加计扣除政策（`CnLaw/Semantics/Economic/Taxation/RdSuperDeduction.lean`）
+
+外部官本依据：财政部、税务总局公告 2023 年第 7 号（2023-03-26 发布，2023-01-01 起执行）、财税〔2015〕119 号、财税〔2018〕64 号（均经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，核心条文逐字引用）。共 18 条公开定理，不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 2023 年第 7 号公告第一条：费用化 100% 加计扣除、资本化 200% 摊销与同额等价 | `RdAccountingTreatment`, `totalPreTaxDeductionFen`, `extraSuperDeductionFen` | `announcement7_expense_super_deduction_100pct`, `announcement7_intangible_amortization_200pct`, `announcement7_equal_base_same_total_deduction` |
+| 财税〔2015〕119 号第一条（一）6：其他相关费用 10% 上限（`1/9` 分精确计算）、限内全额计入与超限恰达 10% | `otherExpenseEligibleNinthFen`, `totalEligibleRdNinthFen` | `notice119_other_expense_cap_never_exceeds_10pct`, `notice119_other_expense_within_limit_full_inclusion`, `notice119_other_expense_above_limit_exact_10pct` |
+| 财税〔2015〕119 号第二条 1：境内委托研发 80% 计入委托方、受托方归零与杜绝双重加计 | `EntrustmentRole`, `domesticEntrustmentEligibleHundredthFen` | `notice119_domestic_entrustment_80pct_and_trustee_zero`, `notice119_domestic_entrustment_strictly_below_full` |
+| 财税〔2018〕64 号第一条、第六条：境外机构 80% 与境内 2/3 双重上限、单调性及境外个人排除 | `OverseasCounterparty`, `overseasEntrustmentEligibleThreeHundredthFen` | `notice64_overseas_institution_within_both_caps`, `notice64_overseas_individual_always_zero`, `notice64_overseas_zero_domestic_blocks_overseas`, `notice64_overseas_monotone_in_actual_and_domestic` |
+| 财税〔2015〕119 号第三条 2、第四条、第五条 1：七类负面行业、查账征收、分别核算与 `Option Nat` 缺失保留 | `ExcludedIndustry`, `RdEnterpriseQualification`, `evalExtraSuperDeductionFen` | `negative_list_seven_industries_conserved`, `negative_list_industry_injective`, `notice119_ineligible_enterprise_zero`, `notice119_missing_expense_returns_none` |
+| 全套政策具体算例（`decide`） | `totalPreTaxDeductionFen`, `otherExpenseEligibleNinthFen`, `domesticEntrustmentEligibleHundredthFen`, `overseasEntrustmentEligibleThreeHundredthFen`, `evalExtraSuperDeductionFen` | `rd_super_deduction_concrete_2023_and_other_cap`, `rd_entrustment_domestic_and_overseas_concrete` |
+
+**建模边界：**不建模负面清单行业主营业务收入 50% 判定细则、集成电路/工业母机等 120%/220% 专项政策、关联交易定价调整及技术合同登记程序。
