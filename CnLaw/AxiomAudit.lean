@@ -5264,6 +5264,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilAppealPanel.permission_iff
 #print axioms CnLaw.Semantics.CivilAppealPanel.source_switch
 #print axioms CnLaw.Semantics.CivilAppealPanel.transfer_iff
+-- CnLaw.Semantics.Procedural.CivilProcedure.AppealPeriods
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art171_art85_judgment_and_ruling_concrete
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art171_days_11_to_15_judgment_timely_ruling_expired
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art171_judgment_days_eq_15
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art171_judgment_minus_ruling_eq_5
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art171_ruling_days_eq_10
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art85_day_after_deadline_expired
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art85_effective_deadline_ge_base
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art85_holiday_and_mailing_concrete
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art85_holiday_extension_cures_base_deadline
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art85_last_day_included
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art85_mailing_excludes_transit_time
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art85_missing_filing_day_returns_none
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art85_missing_service_day_returns_none
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art85_next_day_included
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art85_start_day_excluded
+#print axioms CnLaw.Semantics.CivilAppealPeriods.art85_window_length_conserved
 -- CnLaw.Semantics.Procedural.CivilProcedure.AuctionDefault
 #print axioms CnLaw.Semantics.AuctionDefault.barred_iff
 #print axioms CnLaw.Semantics.AuctionDefault.bounds

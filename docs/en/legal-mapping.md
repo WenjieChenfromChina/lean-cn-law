@@ -7163,3 +7163,18 @@ External official source: Vehicle and Vessel Tax Law of the PRC (2019) (Presiden
 | Art. 6 & concrete examples: compulsory motor insurer withholding and concrete `decide` checks | `WithholdingInput`, `evalInsurerWithholding` | `art6_compulsory_insurer_must_withhold`, `art6_vessel_or_exempt_no_withholding`, `art2_art3_art8_tax_concrete`, `art6_withholding_concrete` |
 
 **Scope boundaries:** Schedule brackets and provincial rates are externalized as parameters; does not model Art. 4 energy-saving/new-energy vehicle catalog recognition or Art. 5 local periodic reductions.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Appeal Periods (`CnLaw/Semantics/Procedural/CivilProcedure/AppealPeriods.lean`)
+
+External official source: Civil Procedure Law of the PRC (2023 Amendment) (Presidential Order No. 11, effective 2024-01-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. Positive verification (16 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 171: 15-day judgment vs. 10-day ruling appeal periods | `FirstInstanceDocumentKind`, `statutoryAppealDays` | `art171_judgment_days_eq_15`, `art171_ruling_days_eq_10`, `art171_judgment_minus_ruling_eq_5`, `art171_days_11_to_15_judgment_timely_ruling_expired` |
+| Art. 85(2): start-day exclusion, inclusive deadline, and `Option Nat` missing-date preservation | `isWithinAppealPeriod`, `evalAppealTimeliness` | `art85_missing_service_day_returns_none`, `art85_missing_filing_day_returns_none`, `art85_start_day_excluded`, `art85_next_day_included`, `art85_last_day_included`, `art85_day_after_deadline_expired` |
+| Art. 85(3)-(4): statutory holiday extension, window conservation, and postal transit exclusion | `baseDeadline`, `effectiveDeadline`, `evalAppealTimeliness` | `art85_effective_deadline_ge_base`, `art85_window_length_conserved`, `art85_holiday_extension_cures_base_deadline`, `art85_mailing_excludes_transit_time` |
+| Arts. 171, 85: concrete `decide` examples | `evalAppealTimeliness` | `art171_art85_judgment_and_ruling_concrete`, `art85_holiday_and_mailing_concrete` |
+
+**Scope boundaries:** Orthogonal to `CivilProcedure/AppealPanel.lean` (Arts. 41-43); does not model foreign-related 30-day appeal periods or service validity disputes.

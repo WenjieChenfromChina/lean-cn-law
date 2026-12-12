@@ -505,6 +505,7 @@ import CnLaw.Semantics.Procedural.AdministrativeLitigation.Stay
 import CnLaw.Semantics.Procedural.Arbitration.ArbitrationAgreement
 import CnLaw.Semantics.Procedural.CivilProcedure.AdvanceExecution
 import CnLaw.Semantics.Procedural.CivilProcedure.AppealPanel
+import CnLaw.Semantics.Procedural.CivilProcedure.AppealPeriods
 import CnLaw.Semantics.Procedural.CivilProcedure.AuctionDefault
 import CnLaw.Semantics.Procedural.CivilProcedure.CivilAppearance
 import CnLaw.Semantics.Procedural.CivilProcedure.CivilIncomeExecution
