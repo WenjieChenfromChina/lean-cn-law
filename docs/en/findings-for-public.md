@@ -3659,3 +3659,13 @@ A creditor objects on day 90. If the authority upholds the objection, it must en
 - **Art. 216 dual start dates**: 6 months (default 180-day flat-year approximation) from judgment effectiveness for general grounds, or from knowledge date for Art. 211 items (1), (3), (12), and (13), with start-day exclusion and `Option Nat` missing-date preservation.
 - **Art. 213 divorce bar and Art. 212 mediation prerequisites**: effective divorce judgments/mediations are categorically barred; mediation retrial requires voluntariness or legality defects.
 - **Art. 215 court review period**: 3 months (default 90-day flat-year approximation) from receipt, extendable upon approval by the court president.
+
+---
+
+### Arbitration Law (2025 Revision) Verification: Award Set-Aside Grounds, Three-Month Window, Adjudication Period, Re-Arbitration, and Enforcement Linkage (Arts. 71-74, 77)
+
+`CnLaw/Semantics/Procedural/Arbitration/AwardSetAside.lean` provides a positive Lean 4 verification of Arts. 71-74 and 77 of the Arbitration Law of the PRC (2025 Revision) (17 public theorems, no new defect entries). **External Official Statute Notice**: Grounded in the Arbitration Law of the PRC (2025 Revision) (Presidential Order No. 54, revised 2025-09-12, effective 2026-03-01), verified against the Jufa currently-effective text, not yet included in repository `corpus/` (full text source: `batch5_fulltexts/arbitration_law.txt`). **Major Statutory Revision**: Article numbers shifted to **Arts. 71-74 and 77**, and the set-aside application window was **shortened from 6 months to 3 months from receipt of the award** (Art. 72).
+
+- **Art. 71 six statutory grounds & public interest**: bijective numbering 1..6 with partition count conservation summing to 6; any verified ground by a collegiate panel or public-interest violation requires setting aside the award.
+- **Art. 72 three-month window vs. legacy six months**: 90-day flat-year approximation with start-day exclusion and `Option Nat` missing-date preservation, proving days 91-180 are expired under the 2025 Revision despite falling within the legacy 180-day window.
+- **Arts. 73, 74, 77**: 2-month adjudication period (60-day approximation), re-arbitration suspend/terminate/resume state transitions, and enforcement suspend/terminate/resume linkage.

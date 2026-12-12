@@ -7221,3 +7221,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 212、213、215、216 条：综合具体算例 | `evalRetrialApplication`, `evalRetrialReviewPeriod` | `art216_art213_art212_window_concrete`, `art215_review_period_concrete` |
 
 **建模边界：**不建模第二百一十一条各项再审事由实体成立与否、第二百一十四条送达与答辩程序及管辖法院层级选择。
+
+---
+
+## 《中华人民共和国仲裁法（2025 修订）》撤销仲裁裁决（`CnLaw/Semantics/Procedural/Arbitration/AwardSetAside.lean`）
+
+外部官本依据：《中华人民共和国仲裁法（2025 修订）》（中华人民共和国主席令第 54 号，2026-03-01 施行），经聚法现行有效版本核对，暂未收录于仓库 `corpus/`（来源 `batch5_fulltexts/arbitration_law.txt`）。重大新法变动：条号调整为第 71–74、77 条，申请撤销期限由六个月缩短为三个月（第 72 条）。本专题为现行规则正面核验（17 条公开定理）。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 71 条：六项法定撤销事由计数守恒、合议庭核实与违背公共利益撤销 | `SetAsideGround`, `VerifiedGroundProfile`, `evalSetAsideMerits` | `art71_six_grounds_conserved`, `art71_ground_number_injective`, `art71_ground_partition_conserved`, `art71_has_ground_iff_count_pos`, `art71_each_ground_triggers_set_aside`, `art71_public_interest_triggers_set_aside`, `art71_no_ground_rejects` |
+| 第 72 条：三个月申请撤销期限（90 日近似）、新旧法对比与缺失日期 `none` 保留 | `SetAsideWindowInput`, `evalSetAsideWindow` | `art72_missing_dates_returns_none`, `art72_start_day_excluded`, `art72_next_day_timely`, `art72_deadline_and_after`, `art72_shortened_from_legacy_six_months` |
+| 第 73、74、77 条：两个月审理期限、重新仲裁三态与执行程序三态联动 | `evalAdjudicationPeriod`, `evalReArbitrationAction`, `evalEnforcementLinkage` | `art73_adjudication_deadline_rules`, `art74_rearbitration_state_transitions`, `art77_enforcement_state_transitions` |
+| 第 71–74、77 条：综合具体算例 | `evalSetAsideWindow`, `evalSetAsideMerits`, `evalAdjudicationPeriod` | `art71_art72_concrete`, `art73_art74_art77_concrete` |
+
+**建模边界：**不建模第七十一条撤销事由事实认定、第七十六条不予执行与第八十三条涉外仲裁裁决撤销。
