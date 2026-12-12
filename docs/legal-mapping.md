@@ -7251,3 +7251,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 95 条与具体算例：公告送达前提、30 日期间未满/届满判定与五类方式具体算例 | `publicNoticePeriodDays`, `publicNoticeDeemedDay`, `evalService` | `art95_public_notice_without_precondition_invalid`, `art95_public_notice_before_30_days_pending`, `art95_public_notice_on_or_after_30_days_served`, `art95_public_notice_exact_30_day_gap`, `art88_91_95_service_periods_concrete` |
 
 **建模边界：**不建模送达地址确认书及涉外公告送达 60 日期间（第 283 条）；不建模「受送达人下落不明」「用本节规定的其他方式无法送达」「能够确认其收悉」的个案事实认定及法定休假日末日顺延（个案适用的末日调整须另行核定）。
+
+---
+
+## 《民事诉讼法（2023 修正）》举证期限、延期申请与逾期提供证据程序分支（`CnLaw/Semantics/Procedural/CivilProcedure/EvidenceExchangeDeadline.lean`）
+
+外部官本依据：《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2024-01-01 施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，核对底本 `batch5_fulltexts/civil_procedure_law.txt` 第 68 条，逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 68 条：逾期说明理由三类状态编号守恒与互斥 | `OverdueExplanationStatus`, `explanationStatusNumber`, `allExplanationStatuses` | `art68_three_explanation_statuses_conserved`, `art68_explanation_status_number_injective` |
+| 第 68 条：初始举证期限、期限内延期单调性、逾期申请无效与 `Option Nat` 缺失保留 | `ExtensionRequest`, `effectiveDeadline`, `EvidenceSubmissionInput`, `evalEvidenceSubmission` | `art68_missing_initial_deadline_returns_none`, `art68_missing_submission_day_returns_none`, `art68_missing_extension_request_day_returns_none`, `art68_extension_monotonic`, `art68_late_extension_request_no_effect`, `art68_timely_submission_accepted`, `art68_timely_never_sanctioned` |
+| 第 68 条：逾期责令说明理由前置、理由成立免罚、不予采纳与采纳并训诫/罚款互斥分流 | `SanctionChoice`, `EvidenceSubmissionOutcome`, `triggersSanctionBranch`, `outcomeImposesSanction`, `evalEvidenceSubmission` | `art68_overdue_requires_explanation_order`, `art68_overdue_missing_explanation_pending`, `art68_justified_overdue_no_sanction`, `art68_refused_or_unjustified_exclude`, `art68_refused_or_unjustified_accept_with_sanction`, `art68_excluded_never_imposes_sanction` |
+| 第 68 条：举证期限延长与逾期处置全分支具体算例 | `effectiveDeadline`, `evalEvidenceSubmission` | `art68_deadline_and_extension_concrete`, `art68_overdue_sanction_branches_concrete` |
+
+**建模边界：**仅建模第 68 条法定程序分支，不建模证据能力与证明力实体审查；不建模「确有困难」「适当延长」「理由成立」「不同情形」及具体训诫/罚款幅度的个案裁量，亦不建模司法解释中举证期限具体天数或失权细则。

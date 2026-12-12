@@ -7223,3 +7223,18 @@ External official statute source: Civil Procedure Law of the PRC (2023 Amendment
 | Art. 95 & concrete example: public-notice precondition, 30-day pending vs. deemed-served boundary, and concrete `decide` example | `publicNoticePeriodDays`, `publicNoticeDeemedDay`, `evalService` | `art95_public_notice_without_precondition_invalid`, `art95_public_notice_before_30_days_pending`, `art95_public_notice_on_or_after_30_days_served`, `art95_public_notice_exact_30_day_gap`, `art88_91_95_service_periods_concrete` |
 
 **Scope boundaries:** Not modeled: service-address confirmation forms, the 60-day foreign-related public-notice period (Art. 283), factual determinations of unknown whereabouts or confirmability, or statutory holiday end-day adjustments.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Evidence Submission Deadline and Overdue Sanction Branches (`CnLaw/Semantics/Procedural/CivilProcedure/EvidenceExchangeDeadline.lean`)
+
+External official statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Art. 68 quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 68: three overdue explanation statuses conservation and injectivity | `OverdueExplanationStatus`, `explanationStatusNumber`, `allExplanationStatuses` | `art68_three_explanation_statuses_conserved`, `art68_explanation_status_number_injective` |
+| Art. 68: initial deadline, extension monotonicity, late extension ineffectiveness, and `Option Nat` missing-date preservation | `ExtensionRequest`, `effectiveDeadline`, `EvidenceSubmissionInput`, `evalEvidenceSubmission` | `art68_missing_initial_deadline_returns_none`, `art68_missing_submission_day_returns_none`, `art68_missing_extension_request_day_returns_none`, `art68_extension_monotonic`, `art68_late_extension_request_no_effect`, `art68_timely_submission_accepted`, `art68_timely_never_sanctioned` |
+| Art. 68: mandatory explanation order, justified overdue admission, and mutual exclusion between exclusion and admission with sanction | `SanctionChoice`, `EvidenceSubmissionOutcome`, `triggersSanctionBranch`, `outcomeImposesSanction`, `evalEvidenceSubmission` | `art68_overdue_requires_explanation_order`, `art68_overdue_missing_explanation_pending`, `art68_justified_overdue_no_sanction`, `art68_refused_or_unjustified_exclude`, `art68_refused_or_unjustified_accept_with_sanction`, `art68_excluded_never_imposes_sanction` |
+| Art. 68: concrete `decide` examples for deadline extensions and overdue sanction branches | `effectiveDeadline`, `evalEvidenceSubmission` | `art68_deadline_and_extension_concrete`, `art68_overdue_sanction_branches_concrete` |
+
+**Scope boundaries:** Models only the statutory procedural branches of Art. 68; does not model substantive admissibility/probative-value review, discretionary standards for genuine difficulty, appropriate extension, justified reasons, fine amounts, or judicial-interpretation day counts.
