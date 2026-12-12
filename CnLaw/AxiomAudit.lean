@@ -5103,6 +5103,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.VatSimplifiedBaseline.noWholeFen_iff
 #print axioms CnLaw.Semantics.VatSimplifiedBaseline.wholeFen_iff
 #print axioms CnLaw.Semantics.VatSimplifiedBaseline.wholeYuan_exact
+-- CnLaw.Semantics.Economic.Taxation.VehicleVesselTax
+#print axioms CnLaw.Semantics.VehicleVesselTax.art1_outside_scope_zero_tax
+#print axioms CnLaw.Semantics.VehicleVesselTax.art2_art3_art8_tax_concrete
+#print axioms CnLaw.Semantics.VehicleVesselTax.art2_authority_by_asset_kind
+#print axioms CnLaw.Semantics.VehicleVesselTax.art2_bracket_valid_iff
+#print axioms CnLaw.Semantics.VehicleVesselTax.art2_out_of_bracket_returns_none
+#print axioms CnLaw.Semantics.VehicleVesselTax.art3_exempt_asset_zero_tax
+#print axioms CnLaw.Semantics.VehicleVesselTax.art3_exemption_number_injective
+#print axioms CnLaw.Semantics.VehicleVesselTax.art3_five_exemptions_conserved
+#print axioms CnLaw.Semantics.VehicleVesselTax.art6_compulsory_insurer_must_withhold
+#print axioms CnLaw.Semantics.VehicleVesselTax.art6_vessel_or_exempt_no_withholding
+#print axioms CnLaw.Semantics.VehicleVesselTax.art6_withholding_concrete
+#print axioms CnLaw.Semantics.VehicleVesselTax.art8_annual_twelfths_conserved
+#print axioms CnLaw.Semantics.VehicleVesselTax.art8_earlier_month_higher_or_equal_tax
+#print axioms CnLaw.Semantics.VehicleVesselTax.art8_invalid_month_returns_none
+#print axioms CnLaw.Semantics.VehicleVesselTax.art8_january_full_annual_tax
+#print axioms CnLaw.Semantics.VehicleVesselTax.art8_missing_month_returns_none
+#print axioms CnLaw.Semantics.VehicleVesselTax.art8_monthly_divisible_exact_conservation
+#print axioms CnLaw.Semantics.VehicleVesselTax.art8_proration_div_mod_identity
+#print axioms CnLaw.Semantics.VehicleVesselTax.art8_taxable_months_conserved
 -- CnLaw.Semantics.Economic.Taxation.WageAndWelfareAdjustment
 #print axioms CnLaw.Semantics.WageAndWelfareAdjustment.no_deductible_wage_no_welfare
 #print axioms CnLaw.Semantics.WageAndWelfareAdjustment.reconciles
