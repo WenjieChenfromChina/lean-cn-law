@@ -7148,3 +7148,18 @@ External official text: Deed Tax Law of the PRC (2020; Presidential Order No. 52
 | Arts. 3-6, 12: concrete `decide` examples for taxation and refund | `evalDeedTaxTenThousandthFen`, `evalPreRegistrationRefundFen` | `art3_art4_art5_art6_tax_concrete`, `art12_refund_concrete` |
 
 **Scope boundaries:** Provincial rates within 3%-5% are parameterized externally; local differential rates, low-price re-assessments, and exemption/reduction approvals are not modeled.
+
+---
+
+## Vehicle and Vessel Tax Law (2019) Taxation, Exemptions, and Monthly Proration (`CnLaw/Semantics/Economic/Taxation/VehicleVesselTax.lean`)
+
+External official source: Vehicle and Vessel Tax Law of the PRC (2019) (Presidential Order No. 29, effective 2019-04-23), verified against Jufa currently-effective text, not yet in repository `corpus/`. Positive verification (19 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 1-2: taxpayer scope, rate-setting authority split, and parameterized bracket check | `TaxAssetKind`, `RateSettingAuthority`, `AnnualTaxBracket`, `isWithinAnnualBracket` | `art2_authority_by_asset_kind`, `art2_bracket_valid_iff`, `art1_outside_scope_zero_tax`, `art2_out_of_bracket_returns_none` |
+| Art. 3: five statutory exemption categories and zero-tax rule | `StatutoryExemptionCategory`, `exemptionItemNumber`, `allStatutoryExemptions` | `art3_five_exemptions_conserved`, `art3_exemption_number_injective`, `art3_exempt_asset_zero_tax` |
+| Art. 8: acquisition-month start, exact twelfths conservation, monotonicity, and `Option Nat` preservation | `computeTaxableMonths`, `prorateAnnualTax`, `evalVehicleVesselTax` | `art8_missing_month_returns_none`, `art8_invalid_month_returns_none`, `art8_taxable_months_conserved`, `art8_annual_twelfths_conserved`, `art8_proration_div_mod_identity`, `art8_january_full_annual_tax`, `art8_monthly_divisible_exact_conservation`, `art8_earlier_month_higher_or_equal_tax` |
+| Art. 6 & concrete examples: compulsory motor insurer withholding and concrete `decide` checks | `WithholdingInput`, `evalInsurerWithholding` | `art6_compulsory_insurer_must_withhold`, `art6_vessel_or_exempt_no_withholding`, `art2_art3_art8_tax_concrete`, `art6_withholding_concrete` |
+
+**Scope boundaries:** Schedule brackets and provincial rates are externalized as parameters; does not model Art. 4 energy-saving/new-energy vehicle catalog recognition or Art. 5 local periodic reductions.

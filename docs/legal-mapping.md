@@ -7176,3 +7176,18 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 3–6、12 条：计税与登记前退税具体算例 | `evalDeedTaxTenThousandthFen`, `evalPreRegistrationRefundFen` | `art3_art4_art5_art6_tax_concrete`, `art12_refund_concrete` |
 
 **建模边界：**适用税率在 3%–5% 区间内作为省级外置参数，不建模地方差别税率、价格明显偏低核定与减免审批。
+
+---
+
+## 《中华人民共和国车船税法（2019）》纳税义务、法定免税与按月折算（`CnLaw/Semantics/Economic/Taxation/VehicleVesselTax.lean`）
+
+外部官本依据：《中华人民共和国车船税法（2019）》（中华人民共和国主席令第 29 号，2019-04-23 施行），经聚法现行有效版本核对，暂未收录于仓库 `corpus/`（来源 `batch5_fulltexts/vehicle_vessel_tax_law.txt`）。本专题为现行规则正面核验（19 条公开定理），不新增 `SEMANTIC_FAULTS`。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 1–2 条：纳税人范围、车船税额制定机关分流与幅度区间参数化校验 | `TaxAssetKind`, `RateSettingAuthority`, `AnnualTaxBracket`, `isWithinAnnualBracket` | `art2_authority_by_asset_kind`, `art2_bracket_valid_iff`, `art1_outside_scope_zero_tax`, `art2_out_of_bracket_returns_none` |
+| 第 3 条：五类法定免税车船项号单射、总数守恒与免税零额 | `StatutoryExemptionCategory`, `exemptionItemNumber`, `allStatutoryExemptions` | `art3_five_exemptions_conserved`, `art3_exemption_number_injective`, `art3_exempt_asset_zero_tax` |
+| 第 8 条：取得当月起算、按月折算精确十二分之几守恒、单调性与缺失月份 `none` 保留 | `computeTaxableMonths`, `prorateAnnualTax`, `evalVehicleVesselTax` | `art8_missing_month_returns_none`, `art8_invalid_month_returns_none`, `art8_taxable_months_conserved`, `art8_annual_twelfths_conserved`, `art8_proration_div_mod_identity`, `art8_january_full_annual_tax`, `art8_monthly_divisible_exact_conservation`, `art8_earlier_month_higher_or_equal_tax` |
+| 第 6 条及全案具体算例：交强险保险机构代收代缴义务与 48,000 分年额具体算例 | `WithholdingInput`, `evalInsurerWithholding` | `art6_compulsory_insurer_must_withhold`, `art6_vessel_or_exempt_no_withholding`, `art2_art3_art8_tax_concrete`, `art6_withholding_concrete` |
+
+**建模边界：**具体税目税额幅度由附表及省级政府确定并外置为参数，不建模第四条节能与新能源车船减免目录认定及第五条地方定期减免。
