@@ -3649,3 +3649,13 @@ A creditor objects on day 90. If the authority upholds the objection, it must en
 - **Art. 171 judgment (15 days) vs. ruling (10 days) appeal periods**: verifies the 5-day gap where days 11-15 post-service remain timely for judgments but expired for rulings.
 - **Art. 85 start-day exclusion, holiday extension, and postal transit exclusion**: service day is excluded (`serviceDay < d ≤ effectiveDeadline`), externalized holiday extension preserves window conservation, mailing within period ignores transit delay, and missing `Option Nat` dates return `none`.
 - **Concrete examples**: two `decide` theorems verify start/end dates, missing dates, 3-day holiday extension, and postal transit exclusion.
+
+---
+
+### Civil Procedure Law (2023 Amendment) Verification: Six-Month Retrial Application Window and Three-Month Court Review (Arts. 216, 212, 213, 215)
+
+`CnLaw/Semantics/Procedural/CivilProcedure/RetrialApplicationWindow.lean` provides a positive Lean 4 verification of Arts. 216, 212, 213, and 215 of the Civil Procedure Law of the PRC (16 public theorems, no new defect entries). **External Official Statute Notice**: Grounded in the Civil Procedure Law of the PRC (2023 Amendment) (Presidential Order No. 11, effective 2024-01-01), verified against the Jufa currently-effective text, not yet included in repository `corpus/` (full text source: `batch5_fulltexts/civil_procedure_law.txt`). **Article-Number Correction**: Under the 2023 Amendment, the six-month retrial window is **Art. 216** (Art. 212 in the original list governs retrial of mediation statements); this module models Art. 216 primarily alongside Arts. 212, 213, and 215.
+
+- **Art. 216 dual start dates**: 6 months (default 180-day flat-year approximation) from judgment effectiveness for general grounds, or from knowledge date for Art. 211 items (1), (3), (12), and (13), with start-day exclusion and `Option Nat` missing-date preservation.
+- **Art. 213 divorce bar and Art. 212 mediation prerequisites**: effective divorce judgments/mediations are categorically barred; mediation retrial requires voluntariness or legality defects.
+- **Art. 215 court review period**: 3 months (default 90-day flat-year approximation) from receipt, extendable upon approval by the court president.

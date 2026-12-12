@@ -5512,6 +5512,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilRecusal.suspend_iff
 #print axioms CnLaw.Semantics.CivilRecusal.timely_iff
 #print axioms CnLaw.Semantics.CivilRecusal.urgent_only
+-- CnLaw.Semantics.Procedural.CivilProcedure.RetrialApplicationWindow
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art212_mediation_requires_statutory_defect
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art212_mediation_timely_with_defect
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art213_divorce_always_barred
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art215_missing_review_dates_returns_none
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art215_president_extension_extends_review
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art215_review_period_concrete
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art215_review_start_and_deadline
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art216_art213_art212_window_concrete
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art216_four_special_grounds_conserved
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art216_general_deadline_and_after
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art216_general_next_day_timely
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art216_general_start_day_excluded
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art216_missing_application_day_returns_none
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art216_missing_start_day_returns_none
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art216_special_ground_number_injective
+#print axioms CnLaw.Semantics.CivilRetrialWindow.art216_special_ground_uses_knowledge_day
 -- CnLaw.Semantics.Procedural.CivilProcedure.SecurityRealization
 #print axioms CnLaw.Semantics.SecurityRealization.ceiling_change
 #print axioms CnLaw.Semantics.SecurityRealization.conditions_failed
